@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Narrativa com Hiperlinks — Secos e Molhados · Linguagens · 3º Trimestre · Guilherme Weiss." />
+  <meta name="theme-color" content="#05050a" />
+  <meta property="og:title" content="Narrativa com Hiperlinks · Guilherme Weiss" />
+  <meta property="og:description" content="Narrativa criada em formato de site com páginas interligadas sobre o universo do Secos e Molhados." />
+  <title>Narrativa com Hiperlinks · Guilherme Weiss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="secos-molhados.css" />
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__ring"></div>
+    <div class="cursor__dot"></div>
+  </div>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════ -->
+  <header class="navbar" id="navbar" role="banner">
+    <nav class="navbar__inner container" aria-label="Navegação da atividade">
+
+      <a href="../../../../index.html#languages" class="act-back" aria-label="Voltar ao portfólio">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Voltar ao portfólio
+      </a>
+
+      <a href="../../../../index.html" class="navbar__logo" aria-label="Guilherme Weiss — portfólio">
+        <span class="navbar__logo-mark" aria-hidden="true">GW</span>
+        <span class="navbar__logo-text">Guilherme Weiss</span>
+      </a>
+
+      <div class="act-breadcrumb" aria-label="Local atual">
+        <span class="act-breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="act-breadcrumb__label">Linguagens · 3º Trimestre</span>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════
+         HERO
+    ══════════════════════════════════════════ -->
+    <section class="act-hero" id="top" aria-labelledby="act-title">
+      <div class="act-hero__bg-grid"    aria-hidden="true"></div>
+      <div class="act-hero__bg-aurora"  aria-hidden="true"></div>
+      <div class="act-hero__bg-charge"  aria-hidden="true">
+        <div class="charge-particle" style="--d:0s;   --x:14%;  --y:32%"></div>
+        <div class="charge-particle" style="--d:.9s;  --x:78%;  --y:22%"></div>
+        <div class="charge-particle" style="--d:1.5s; --x:50%;  --y:70%"></div>
+        <div class="charge-particle" style="--d:2.2s; --x:28%;  --y:60%"></div>
+        <div class="charge-particle" style="--d:0.5s; --x:65%;  --y:45%"></div>
+        <div class="charge-particle" style="--d:1.8s; --x:42%;  --y:16%"></div>
+      </div>
+
+      <div class="container">
+        <div class="act-hero__inner">
+
+          <!-- Badge -->
+          <div class="act-hero__badge reveal">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            Linguagens · Produção web com hiperlinks
+          </div>
+
+          <!-- Título -->
+          <h1 class="act-hero__title reveal reveal--delay-1" id="act-title">
+            <span class="act-hero__title-accent">Narrativa com Hiperlinks</span>
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="act-hero__sub reveal reveal--delay-2">
+            Secos e Molhados em formato de site navegável — história criada com páginas interligadas por hiperlinks.
+          </p>
+
+          <!-- Meta row -->
+          <div class="act-hero__meta reveal reveal--delay-3" role="list">
+            <div class="act-hero__meta-item" role="listitem">
+              <span class="act-hero__meta-key">Disciplina</span>
+              <span class="act-hero__meta-val">Linguagens · 3º Trimestre</span>
+            </div>
+            <div class="act-hero__meta-divider" aria-hidden="true"></div>
+            <div class="act-hero__meta-item" role="listitem">
+              <span class="act-hero__meta-key">Tipo</span>
+              <span class="act-hero__meta-val">Produção individual com hiperlinks</span>
+            </div>
+            <div class="act-hero__meta-divider" aria-hidden="true"></div>
+            <div class="act-hero__meta-item" role="listitem">
+              <span class="act-hero__meta-key">Instituição</span>
+              <span class="act-hero__meta-val">SESI SENAI · 2026</span>
+            </div>
+          </div>
+
+          <!-- CTA principal -->
+          <div class="act-hero__actions reveal reveal--delay-3">
+            <a href="#descricao" class="btn btn--primary js-magnetic">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              Ver descrição
+            </a>
+            <a href="#habilidades" class="btn btn--ghost">
+              Habilidades
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Scroll cue -->
+      <div class="hero__scroll-cue" aria-hidden="true">
+        <div class="hero__scroll-track"><div class="hero__scroll-thumb"></div></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         DESCRIÇÃO + IMAGEM (bento)
+    ══════════════════════════════════════════ -->
+    <section class="act-section" id="descricao" aria-labelledby="descricao-heading">
+      <div class="container">
+
+        <div class="act-section__header reveal">
+          <div class="section-label">Sobre a atividade</div>
+          <h2 class="section-heading" id="descricao-heading">Narrativa com Hiperlinks</h2>
+          <p class="section-subheading">
+            Produção de narrativa hipertextual sobre o Secos e Molhados, organizada em um site com páginas interligadas.
+          </p>
+        </div>
+
+        <div class="act-bento" role="region" aria-label="Conteúdo principal da atividade">
+
+          <!-- Card: descrição completa -->
+          <article class="act-card act-card--desc reveal" aria-labelledby="card-desc-title">
+            <div class="act-card__top-bar" aria-hidden="true"></div>
+            <div class="act-card__icon-wrap" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </div>
+            <div class="section-label act-card__overline">Descrição</div>
+            <h3 class="act-card__title" id="card-desc-title">Narrativa com Hiperlinks — Secos e Molhados</h3>
+            <div class="act-card__body">
+              <p>
+                A atividade consistiu em criar uma narrativa com hiperlinks relacionada ao <em>Secos e Molhados</em> — banda brasileira marcante dos anos 1970 — e organizar esse conteúdo em um site navegável com páginas interligadas.
+              </p>
+              <p>
+                O formato hipertextual permite que o leitor percorra a narrativa de diferentes formas, seguindo os links entre as páginas de acordo com seus interesses. Cada página traz um fragmento da narrativa que se conecta a outras, criando uma experiência de leitura não-linear.
+              </p>
+              <p>
+                <strong style="color:var(--text-primary);font-weight:600;">Objetivo:</strong> Explorar o gênero narrativo em suporte digital, articulando manifestações artísticas e culturais com o uso de linguagem hipertextual e produção de conteúdo web.
+              </p>
+              <p>
+                <strong style="color:var(--text-primary);font-weight:600;">Justificativa:</strong> A proposta combina o estudo de manifestações artísticas — como a obra do Secos e Molhados — com a produção em linguagem digital, exigindo domínio da estrutura narrativa e da organização de páginas em um site.
+              </p>
+            </div>
+            <div class="act-card__concepts" aria-label="Conceitos trabalhados">
+              <span class="act-concept-pill">
+                <span class="act-concept-pill__dot" aria-hidden="true"></span>
+                Narrativa hipertextual
+              </span>
+              <span class="act-concept-pill">
+                <span class="act-concept-pill__dot" aria-hidden="true"></span>
+                Manifestações artísticas
+              </span>
+              <span class="act-concept-pill">
+                <span class="act-concept-pill__dot" aria-hidden="true"></span>
+                Secos e Molhados
+              </span>
+              <span class="act-concept-pill">
+                <span class="act-concept-pill__dot" aria-hidden="true"></span>
+                Linguagem digital
+              </span>
+            </div>
+          </article>
+
+          <!-- Card: imagem -->
+          <figure class="act-card act-card--image reveal reveal--delay-1" aria-label="Evidência da atividade">
+            <div class="act-card__top-bar" aria-hidden="true"></div>
+            <div class="act-img-wrap act-img-wrap--placeholder">
+              <img
+                src=""
+                alt="Site da narrativa com hiperlinks sobre o Secos e Molhados"
+                class="act-img"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('act-img-wrap--placeholder')"
+              />
+              <div class="act-img-placeholder" aria-hidden="true">
+                <div class="act-img-placeholder__diagram">
+                  <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg"
+                       aria-label="Diagrama de páginas interligadas" role="img">
+                    <!-- Página central -->
+                    <rect x="110" y="80" width="80" height="45" rx="6"
+                          fill="rgba(139,92,246,0.14)" stroke="rgba(139,92,246,0.5)" stroke-width="1.5"/>
+                    <!-- Página superior -->
+                    <rect x="30" y="20" width="70" height="38" rx="5"
+                          fill="rgba(139,92,246,0.07)" stroke="rgba(139,92,246,0.3)" stroke-width="1.2"/>
+                    <!-- Página direita -->
+                    <rect x="200" y="20" width="70" height="38" rx="5"
+                          fill="rgba(139,92,246,0.07)" stroke="rgba(139,92,246,0.3)" stroke-width="1.2"/>
+                    <!-- Página inferior-esq -->
+                    <rect x="30" y="142" width="70" height="38" rx="5"
+                          fill="rgba(139,92,246,0.07)" stroke="rgba(139,92,246,0.3)" stroke-width="1.2"/>
+                    <!-- Página inferior-dir -->
+                    <rect x="200" y="142" width="70" height="38" rx="5"
+                          fill="rgba(139,92,246,0.07)" stroke="rgba(139,92,246,0.3)" stroke-width="1.2"/>
+                    <!-- Links -->
+                    <line x1="110" y1="102" x2="100" y2="58" stroke="rgba(139,92,246,0.45)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    <line x1="190" y1="102" x2="200" y2="58" stroke="rgba(139,92,246,0.45)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    <line x1="110" y1="115" x2="100" y2="142" stroke="rgba(139,92,246,0.45)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    <line x1="190" y1="115" x2="200" y2="142" stroke="rgba(139,92,246,0.45)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    <!-- Texto nos nós -->
+                    <text x="150" y="107" font-family="Sora,sans-serif" font-size="8" fill="#a78bfa" text-anchor="middle" font-weight="600">Início</text>
+                    <text x="65" y="43" font-family="Sora,sans-serif" font-size="7" fill="#8b5cf6" text-anchor="middle">Banda</text>
+                    <text x="235" y="43" font-family="Sora,sans-serif" font-size="7" fill="#8b5cf6" text-anchor="middle">Músicas</text>
+                    <text x="65" y="165" font-family="Sora,sans-serif" font-size="7" fill="#8b5cf6" text-anchor="middle">História</text>
+                    <text x="235" y="165" font-family="Sora,sans-serif" font-size="7" fill="#8b5cf6" text-anchor="middle">Galeria</text>
+                  </svg>
+                </div>
+                <p class="act-img-placeholder__label">Site da narrativa com hiperlinks</p>
+                <p class="act-img-placeholder__hint">Adicionar captura posteriormente</p>
+              </div>
+            </div>
+            <figcaption class="act-card__caption">
+              Estrutura de páginas interligadas do site — adicionar captura da navegação posteriormente.
+            </figcaption>
+          </figure>
+
+          <!-- Card: etapas -->
+          <article class="act-card act-card--method reveal reveal--delay-1" aria-labelledby="card-method-title">
+            <div class="act-card__top-bar" aria-hidden="true"></div>
+            <div class="act-card__icon-wrap act-card__icon-wrap--teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/>
+              </svg>
+            </div>
+            <div class="section-label act-card__overline">Etapas do trabalho</div>
+            <h3 class="act-card__title" id="card-method-title">Como o trabalho foi desenvolvido</h3>
+            <ol class="act-method-list" aria-label="Etapas do desenvolvimento">
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">01</span>
+                <div>
+                  <strong>Pesquisa sobre o Secos e Molhados</strong>
+                  <p>Estudo da história, obra e manifestações artísticas da banda, compreendendo seu contexto cultural e impacto na música brasileira dos anos 1970.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">02</span>
+                <div>
+                  <strong>Planejamento da estrutura e dos hiperlinks</strong>
+                  <p>Definição das páginas do site, da narrativa entre elas e dos hiperlinks que conectam cada fragmento, criando um percurso de leitura navegável.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">03</span>
+                <div>
+                  <strong>Criação das páginas com o conteúdo narrativo</strong>
+                  <p>Desenvolvimento das páginas HTML com o texto da narrativa, links internos entre as páginas e organização visual do conteúdo no site.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">04</span>
+                <div>
+                  <strong>Publicação e entrega no Classroom</strong>
+                  <p>Publicação do site e compartilhamento do link de acesso no Google Classroom, seguindo a orientação fornecida pelo professor.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+        </div><!-- /act-bento -->
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         HABILIDADES DESENVOLVIDAS
+    ══════════════════════════════════════════ -->
+    <section class="act-section act-section--alt" id="habilidades" aria-labelledby="hab-heading">
+      <div class="container">
+        <div class="act-section__header reveal">
+          <div class="section-label">Desenvolvimento</div>
+          <h2 class="section-heading" id="hab-heading">Habilidades desenvolvidas</h2>
+          <p class="section-subheading">
+            Competências de produção textual, linguagem digital e manifestações artísticas exercitadas ao longo da atividade.
+          </p>
+        </div>
+
+        <div class="act-tags-wrap reveal reveal--delay-1" aria-label="Habilidades em formato de tags">
+          <span class="tag">Narrativa hipertextual</span>
+          <span class="tag">Linguagem digital</span>
+          <span class="tag">HTML e hiperlinks</span>
+          <span class="tag">Manifestações artísticas</span>
+          <span class="tag">Secos e Molhados</span>
+          <span class="tag">Organização de conteúdo</span>
+          <span class="tag">Produção textual</span>
+        </div>
+
+        <!-- Reflexão -->
+        <div class="act-reflection-card reveal reveal--delay-2" role="note" aria-label="Reflexão sobre a atividade">
+          <p>
+            A atividade aproximou o estudo de manifestações artísticas do meu interesse por programação e me ajudou a perceber como a organização das páginas influencia a leitura.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         COMPETÊNCIAS E HABILIDADES
+    ══════════════════════════════════════════ -->
+    <section class="act-section" id="competencias" aria-labelledby="comp-heading">
+      <div class="container">
+        <div class="act-section__header reveal">
+          <div class="section-label">BNCC / Currículo</div>
+          <h2 class="section-heading" id="comp-heading">Competências e Habilidades</h2>
+          <p class="section-subheading">
+            Referências curriculares articuladas por esta atividade de produção web e manifestações artísticas.
+          </p>
+        </div>
+
+        <div class="act-competencias">
+
+          <!-- Competência C3 -->
+          <article class="act-comp-card reveal" aria-labelledby="comp-c3-title">
+            <div class="act-comp-card__header">
+              <div class="act-comp-card__badge" aria-label="Competência C3">C3</div>
+              <h3 class="act-comp-card__title" id="comp-c3-title">Identidades em textos e manifestações artísticas</h3>
+            </div>
+            <p class="act-comp-card__desc">
+              Articular aspectos das identidades em textos e manifestações artísticas e culturais, considerando as práticas sociais e linguagens utilizadas.
+            </p>
+          </article>
+
+          <div class="act-hab-grid">
+
+            <article class="act-hab-card reveal" aria-labelledby="hab-h15">
+              <div class="act-hab-card__code" aria-label="Habilidade H15">H15</div>
+              <h4 class="act-hab-card__title" id="hab-h15">Produção de trabalhos com técnicas artísticas</h4>
+              <p class="act-hab-card__desc">
+                Produzir trabalhos individuais e coletivos, explorando materiais e técnicas ligados a composições artísticas e práticas corporais.
+              </p>
+              <ul class="act-hab-card__list" aria-label="Aspectos trabalhados">
+                <li>Produção de narrativa hipertextual</li>
+                <li>Organização de site com páginas interligadas</li>
+                <li>Exploração da linguagem digital como suporte</li>
+              </ul>
+            </article>
+
+          </div><!-- /act-hab-grid -->
+        </div><!-- /act-competencias -->
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CTA FINAL
+    ══════════════════════════════════════════ -->
+    <section class="act-cta-section" id="trabalho" aria-labelledby="cta-heading">
+      <div class="act-cta-section__glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="act-cta reveal">
+          <div class="act-cta__icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </div>
+          <div class="act-cta__content">
+            <h2 class="act-cta__title" id="cta-heading">Narrativa com Hiperlinks — Secos e Molhados</h2>
+            <p class="act-cta__desc">
+              O site criado com a narrativa pode ser acessado pelo link abaixo. O código-fonte e a orientação da atividade também estão disponíveis.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;flex-shrink:0;">
+            <a href="#"
+               class="btn btn--primary btn--lg js-magnetic"
+               aria-label="Visitar o site da narrativa — Secos e Molhados"
+               title="Substituir pelo link real do site">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+              Visitar Secos e Molhados
+            </a>
+            <a href="#"
+               class="btn btn--ghost"
+               aria-label="Ver código da narrativa no GitHub"
+               title="Substituir pelo link real do GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+              </svg>
+              Ver código no GitHub
+            </a>
+            <a href="../../../../index.html#languages"
+               class="btn btn--ghost"
+               aria-label="Voltar ao portfólio — seção Linguagens">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+              Voltar ao portfólio
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegação entre atividades -->
+    <section class="act-nav-between" aria-label="Navegar entre atividades">
+      <div class="container">
+        <div class="act-nav-between__inner">
+          <a href="../../../../index.html#languages" class="act-nav-between__home reveal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Voltar ao portfólio
+          </a>
+          <span class="act-nav-between__label reveal reveal--delay-1">Linguagens · 3º Trimestre</span>
+          <a href="#top" class="act-nav-between__top reveal reveal--delay-2">
+            Topo da página
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="18 15 12 9 6 15"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__gradient" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="navbar__logo-mark" aria-hidden="true">GW</span>
+          <p class="footer__tagline">Tecnologia com propósito.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Links do rodapé">
+          <a href="../../../../index.html#hero" class="footer__link">Início</a>
+          <a href="../../../../index.html#resume" class="footer__link">Currículo</a>
+          <a href="https://github.com/gweissrs" class="footer__link" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/guilherme-weiss-a996a1350" class="footer__link" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2026 Guilherme Weiss · Todos os direitos reservados.</p>
+        <p class="footer__made">Feito com atenção aos detalhes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="secos-molhados.js"></script>
+</body>
+</html>

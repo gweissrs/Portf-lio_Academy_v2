@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Redação — Plataforma Imagine / ENEM · Linguagens · 3º Trimestre · Guilherme Weiss." />
+  <meta name="theme-color" content="#05050a" />
+  <meta property="og:title" content="Redação · Plataforma Imagine · Guilherme Weiss" />
+  <meta property="og:description" content="Texto dissertativo-argumentativo sobre leitura crítica na era da informação. Nota: 680 pontos." />
+  <title>Redação — Imagine / ENEM · Guilherme Weiss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="redacao.css" />
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__ring"></div>
+    <div class="cursor__dot"></div>
+  </div>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════ -->
+  <header class="navbar" id="navbar" role="banner">
+    <nav class="navbar__inner container" aria-label="Navegação da atividade">
+
+      <a href="../../../../index.html#languages" class="act-back" aria-label="Voltar ao portfólio">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Voltar ao portfólio
+      </a>
+
+      <a href="../../../../index.html" class="navbar__logo" aria-label="Guilherme Weiss — portfólio">
+        <span class="navbar__logo-mark" aria-hidden="true">GW</span>
+        <span class="navbar__logo-text">Guilherme Weiss</span>
+      </a>
+
+      <div class="act-breadcrumb" aria-label="Local atual">
+        <span class="act-breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="act-breadcrumb__label">Linguagens · 3º Trimestre</span>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════
+         HERO
+    ══════════════════════════════════════════ -->
+    <section class="act-hero" id="top" aria-labelledby="act-title">
+      <div class="act-hero__bg-grid"    aria-hidden="true"></div>
+      <div class="act-hero__bg-aurora"  aria-hidden="true"></div>
+      <div class="act-hero__bg-charge"  aria-hidden="true">
+        <div class="charge-particle" style="--d:0s;   --x:14%;  --y:32%"></div>
+        <div class="charge-particle" style="--d:.9s;  --x:78%;  --y:22%"></div>
+        <div class="charge-particle" style="--d:1.5s; --x:50%;  --y:70%"></div>
+        <div class="charge-particle" style="--d:2.2s; --x:28%;  --y:60%"></div>
+        <div class="charge-particle" style="--d:0.5s; --x:65%;  --y:45%"></div>
+        <div class="charge-particle" style="--d:1.8s; --x:42%;  --y:16%"></div>
+      </div>
+
+      <div class="container">
+        <div class="act-hero__inner">
+
+          <!-- Badge -->
+          <div class="act-hero__badge reveal">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Linguagens · Redação ENEM · 680 pontos
+          </div>
+
+          <!-- Título -->
+          <h1 class="act-hero__title reveal reveal--delay-1" id="act-title">
+            <span class="act-hero__title-accent">Redação</span>
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="act-hero__sub reveal reveal--delay-2">
+            Texto dissertativo-argumentativo produzido na plataforma Imagine com foco no estilo ENEM — nota de <strong style="color:var(--violet-300);">680 pontos</strong>.
+          </p>
+
+          <!-- Meta row -->
+          <div class="act-hero__meta reveal reveal--delay-3" role="list">
+            <div class="act-hero__meta-item" role="listitem">
+              <span class="act-hero__meta-key">Disciplina</span>
+              <span class="act-hero__meta-val">Linguagens · 3º Trimestre</span>
+            </div>
+            <div class="act-hero__meta-divider" aria-hidden="true"></div>
+            <div class="act-hero__meta-item" role="listitem">
+              <span class="act-hero__meta-key">Tipo</span>
+              <span class="act-hero__meta-val">Produção individual escrita</span>
+            </div>
+            <div class="act-hero__meta-divider" aria-hidden="true"></div>
+            <div class="act-hero__meta-item" role="listitem">
+              <span class="act-hero__meta-key">Nota</span>
+              <span class="act-hero__meta-val" style="color:var(--violet-400);font-weight:700;">680 pontos</span>
+            </div>
+          </div>
+
+          <!-- CTA principal -->
+          <div class="act-hero__actions reveal reveal--delay-3">
+            <a href="#descricao" class="btn btn--primary js-magnetic">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              Ver descrição
+            </a>
+            <a href="#habilidades" class="btn btn--ghost">
+              Habilidades
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Scroll cue -->
+      <div class="hero__scroll-cue" aria-hidden="true">
+        <div class="hero__scroll-track"><div class="hero__scroll-thumb"></div></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         DESCRIÇÃO + IMAGEM (bento)
+    ══════════════════════════════════════════ -->
+    <section class="act-section" id="descricao" aria-labelledby="descricao-heading">
+      <div class="container">
+
+        <div class="act-section__header reveal">
+          <div class="section-label">Sobre a atividade</div>
+          <h2 class="section-heading" id="descricao-heading">Redação — Plataforma Imagine / ENEM</h2>
+          <p class="section-subheading">
+            Produção de texto dissertativo-argumentativo sobre os desafios da leitura crítica em uma sociedade de consumo acelerado de informações.
+          </p>
+        </div>
+
+        <div class="act-bento" role="region" aria-label="Conteúdo principal da atividade">
+
+          <!-- Card: descrição completa -->
+          <article class="act-card act-card--desc reveal" aria-labelledby="card-desc-title">
+            <div class="act-card__top-bar" aria-hidden="true"></div>
+            <div class="act-card__icon-wrap" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <div class="section-label act-card__overline">Descrição</div>
+            <h3 class="act-card__title" id="card-desc-title">Redação — Plataforma Imagine / ENEM</h3>
+            <div class="act-card__body">
+              <p>
+                A atividade consistiu em produzir um texto dissertativo-argumentativo na plataforma <em>Imagine</em>, seguindo a estrutura e os critérios de avaliação do ENEM.
+              </p>
+              <p>
+                <strong style="color:var(--text-primary);font-weight:600;">Tema:</strong> Os desafios para o desenvolvimento da leitura crítica em uma sociedade marcada pelo consumo acelerado de informações.
+              </p>
+              <p>
+                <strong style="color:var(--text-primary);font-weight:600;">Objetivo:</strong> Organizar ideias de acordo com o tema e a estrutura solicitada, desenvolvendo argumentos consistentes e uma proposta de intervenção para o problema apresentado.
+              </p>
+              <p>
+                <strong style="color:var(--text-primary);font-weight:600;">Justificativa:</strong> A proposta exercita a produção de texto técnico dentro de um formato estruturado, desenvolvendo a capacidade argumentativa e a construção de um raciocínio claro e coeso.
+              </p>
+            </div>
+            <div class="act-card__concepts" aria-label="Conceitos trabalhados">
+              <span class="act-concept-pill">
+                <span class="act-concept-pill__dot" aria-hidden="true"></span>
+                Texto dissertativo-argumentativo
+              </span>
+              <span class="act-concept-pill">
+                <span class="act-concept-pill__dot" aria-hidden="true"></span>
+                Leitura crítica
+              </span>
+              <span class="act-concept-pill">
+                <span class="act-concept-pill__dot" aria-hidden="true"></span>
+                Estrutura ENEM
+              </span>
+              <span class="act-concept-pill">
+                <span class="act-concept-pill__dot" aria-hidden="true"></span>
+                Produção escrita
+              </span>
+            </div>
+          </article>
+
+          <!-- Card: evidência -->
+          <figure class="act-card act-card--image reveal reveal--delay-1" aria-label="Evidência da atividade">
+            <div class="act-card__top-bar" aria-hidden="true"></div>
+            <div class="act-img-wrap act-img-wrap--placeholder">
+              <img
+                src=""
+                alt="Captura da plataforma Imagine com o tema e a nota de 680 pontos"
+                class="act-img"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('act-img-wrap--placeholder')"
+              />
+              <div class="act-img-placeholder" aria-hidden="true">
+                <div class="act-img-placeholder__diagram">
+                  <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg"
+                       aria-label="Documento de redação com nota" role="img">
+                    <!-- Documento -->
+                    <rect x="50" y="15" width="160" height="175" rx="8"
+                          fill="rgba(139,92,246,0.07)" stroke="rgba(139,92,246,0.3)" stroke-width="1.5"/>
+                    <!-- Linhas de texto -->
+                    <line x1="70" y1="45" x2="190" y2="45" stroke="rgba(139,92,246,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="70" y1="58" x2="190" y2="58" stroke="rgba(139,92,246,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="70" y1="71" x2="175" y2="71" stroke="rgba(139,92,246,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="70" y1="90" x2="190" y2="90" stroke="rgba(139,92,246,0.25)" stroke-width="1.2" stroke-linecap="round"/>
+                    <line x1="70" y1="101" x2="190" y2="101" stroke="rgba(139,92,246,0.25)" stroke-width="1.2" stroke-linecap="round"/>
+                    <line x1="70" y1="112" x2="185" y2="112" stroke="rgba(139,92,246,0.25)" stroke-width="1.2" stroke-linecap="round"/>
+                    <line x1="70" y1="130" x2="190" y2="130" stroke="rgba(139,92,246,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+                    <line x1="70" y1="141" x2="190" y2="141" stroke="rgba(139,92,246,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+                    <line x1="70" y1="152" x2="160" y2="152" stroke="rgba(139,92,246,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+                    <!-- Badge de nota -->
+                    <circle cx="245" cy="55" r="38" fill="rgba(139,92,246,0.15)" stroke="rgba(139,92,246,0.5)" stroke-width="2"/>
+                    <text x="245" y="48" font-family="Sora,sans-serif" font-size="20" font-weight="800" fill="#a78bfa" text-anchor="middle">680</text>
+                    <text x="245" y="66" font-family="Sora,sans-serif" font-size="9" fill="#7c3aed" text-anchor="middle" font-weight="600">pontos</text>
+                    <!-- Label Imagine -->
+                    <rect x="68" y="168" width="124" height="16" rx="4"
+                          fill="rgba(139,92,246,0.1)" stroke="rgba(139,92,246,0.25)" stroke-width="1"/>
+                    <text x="130" y="180" font-family="Sora,sans-serif" font-size="8" fill="#8b5cf6" text-anchor="middle">Plataforma Imagine</text>
+                  </svg>
+                </div>
+                <p class="act-img-placeholder__label">Captura da Imagine — 680 pontos</p>
+                <p class="act-img-placeholder__hint">Adicionar captura de tela posteriormente</p>
+              </div>
+            </div>
+            <figcaption class="act-card__caption">
+              Registro da redação na Imagine — 680 pontos. A captura registra o tema e a nota. O texto integral não foi fornecido.
+            </figcaption>
+          </figure>
+
+          <!-- Card: etapas -->
+          <article class="act-card act-card--method reveal reveal--delay-1" aria-labelledby="card-method-title">
+            <div class="act-card__top-bar" aria-hidden="true"></div>
+            <div class="act-card__icon-wrap act-card__icon-wrap--teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/>
+              </svg>
+            </div>
+            <div class="section-label act-card__overline">Etapas do trabalho</div>
+            <h3 class="act-card__title" id="card-method-title">Como o trabalho foi desenvolvido</h3>
+            <ol class="act-method-list" aria-label="Etapas do desenvolvimento">
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">01</span>
+                <div>
+                  <strong>Leitura e interpretação da proposta</strong>
+                  <p>Análise do tema e das instruções da redação, identificando o problema central e os pontos-chave a serem abordados no texto.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">02</span>
+                <div>
+                  <strong>Organização das ideias e levantamento de repertório</strong>
+                  <p>Seleção de argumentos, dados e referências culturais para embasar a argumentação, seguindo a estrutura dissertativo-argumentativa do ENEM.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">03</span>
+                <div>
+                  <strong>Produção do texto na plataforma Imagine</strong>
+                  <p>Escrita do texto com introdução, desenvolvimento (dois parágrafos argumentativos) e conclusão com proposta de intervenção, dentro da plataforma Imagine.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">04</span>
+                <div>
+                  <strong>Revisão e entrega</strong>
+                  <p>Revisão do texto com foco em coesão, coerência e clareza dos argumentos, antes da entrega final na plataforma, que atribuiu a nota de 680 pontos.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+        </div><!-- /act-bento -->
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         HABILIDADES DESENVOLVIDAS
+    ══════════════════════════════════════════ -->
+    <section class="act-section act-section--alt" id="habilidades" aria-labelledby="hab-heading">
+      <div class="container">
+        <div class="act-section__header reveal">
+          <div class="section-label">Desenvolvimento</div>
+          <h2 class="section-heading" id="hab-heading">Habilidades desenvolvidas</h2>
+          <p class="section-subheading">
+            Competências de produção textual, argumentação e organização de ideias exercitadas ao longo da atividade.
+          </p>
+        </div>
+
+        <div class="act-tags-wrap reveal reveal--delay-1" aria-label="Habilidades em formato de tags">
+          <span class="tag">Redação ENEM</span>
+          <span class="tag">Texto dissertativo-argumentativo</span>
+          <span class="tag">Argumentação</span>
+          <span class="tag">Leitura crítica</span>
+          <span class="tag">Coesão textual</span>
+          <span class="tag">Revisão</span>
+          <span class="tag">Repertório sociocultural</span>
+        </div>
+
+        <!-- Reflexão -->
+        <div class="act-reflection-card reveal reveal--delay-2" role="note" aria-label="Reflexão sobre a atividade">
+          <p>
+            A atividade me ajudou a desenvolver os argumentos e perceber a importância da revisão para deixar o texto mais claro.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         COMPETÊNCIAS E HABILIDADES
+    ══════════════════════════════════════════ -->
+    <section class="act-section" id="competencias" aria-labelledby="comp-heading">
+      <div class="container">
+        <div class="act-section__header reveal">
+          <div class="section-label">BNCC / Currículo</div>
+          <h2 class="section-heading" id="comp-heading">Competências e Habilidades</h2>
+          <p class="section-subheading">
+            Referências curriculares articuladas por esta atividade de produção textual.
+          </p>
+        </div>
+
+        <div class="act-competencias">
+
+          <!-- Competência C4 -->
+          <article class="act-comp-card reveal" aria-labelledby="comp-c4-title">
+            <div class="act-comp-card__header">
+              <div class="act-comp-card__badge" aria-label="Competência C4">C4</div>
+              <h3 class="act-comp-card__title" id="comp-c4-title">Produção de textos para diferentes propósitos</h3>
+            </div>
+            <p class="act-comp-card__desc">
+              Produzir textos orais e escritos para diferentes propósitos de comunicação, adequando linguagem, estrutura e recursos aos contextos e interlocutores.
+            </p>
+          </article>
+
+          <div class="act-hab-grid">
+
+            <article class="act-hab-card reveal" aria-labelledby="hab-h22">
+              <div class="act-hab-card__code" aria-label="Habilidade H22">H22</div>
+              <h4 class="act-hab-card__title" id="hab-h22">Produção de textos técnicos estruturados</h4>
+              <p class="act-hab-card__desc">
+                Produzir textos técnicos de acordo com uma estrutura estabelecida, respeitando normas e convenções do gênero.
+              </p>
+              <ul class="act-hab-card__list" aria-label="Aspectos trabalhados">
+                <li>Estrutura dissertativo-argumentativa</li>
+                <li>Proposta de intervenção ENEM</li>
+                <li>Coesão e coerência textuais</li>
+              </ul>
+            </article>
+
+          </div><!-- /act-hab-grid -->
+        </div><!-- /act-competencias -->
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CTA FINAL
+    ══════════════════════════════════════════ -->
+    <section class="act-cta-section" id="trabalho" aria-labelledby="cta-heading">
+      <div class="act-cta-section__glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="act-cta reveal">
+          <div class="act-cta__icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <div class="act-cta__content">
+            <h2 class="act-cta__title" id="cta-heading">Redação — Plataforma Imagine · 680 pontos</h2>
+            <p class="act-cta__desc">
+              A captura da plataforma Imagine registra o tema e a nota de 680 pontos. O texto integral da redação e o link de entrega serão adicionados quando disponibilizados.
+            </p>
+          </div>
+          <a href="../../../../index.html#languages"
+             class="btn btn--primary btn--lg js-magnetic"
+             aria-label="Voltar ao portfólio — seção Linguagens">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Voltar ao portfólio
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegação entre atividades -->
+    <section class="act-nav-between" aria-label="Navegar entre atividades">
+      <div class="container">
+        <div class="act-nav-between__inner">
+          <a href="../../../../index.html#languages" class="act-nav-between__home reveal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Voltar ao portfólio
+          </a>
+          <span class="act-nav-between__label reveal reveal--delay-1">Linguagens · 3º Trimestre</span>
+          <a href="#top" class="act-nav-between__top reveal reveal--delay-2">
+            Topo da página
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="18 15 12 9 6 15"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__gradient" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="navbar__logo-mark" aria-hidden="true">GW</span>
+          <p class="footer__tagline">Tecnologia com propósito.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Links do rodapé">
+          <a href="../../../../index.html#hero" class="footer__link">Início</a>
+          <a href="../../../../index.html#resume" class="footer__link">Currículo</a>
+          <a href="https://github.com/gweissrs" class="footer__link" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/guilherme-weiss-a996a1350" class="footer__link" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2026 Guilherme Weiss · Todos os direitos reservados.</p>
+        <p class="footer__made">Feito com atenção aos detalhes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="redacao.js"></script>
+</body>
+</html>

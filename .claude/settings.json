@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api *)",
+      "WebFetch(domain:api.github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(npx playwright *)",
+      "Bash(node -e ' *)",
+      "Bash(npm list *)",
+      "Bash(where playwright *)",
+      "Read(//c/Users/SuperFast/AppData/Local/Temp/scraper/**)",
+      "Bash(python -m http.server 8080)",
+      "Bash(npx serve *)",
+      "WebFetch(domain:portifolio-cleytoon.netlify.app)",
+      "Bash(Copy-Item \"c:\\\\GW\\\\Projetos\\\\Portfólio_Academy_v2\\\\Atividades\\\\Linguagens\\\\2 -  trimestre\\\\Videomanifesto\\\\videomanifesto.css\" \"c:\\\\GW\\\\Projetos\\\\Portfólio_Academy_v2\\\\Atividades\\\\Linguagens\\\\3 - trimestre\\\\Narrativa-Secos-Molhados\\\\secos-molhados.css\")",
+      "Bash(Copy-Item \"c:\\\\GW\\\\Projetos\\\\Portfólio_Academy_v2\\\\Atividades\\\\Linguagens\\\\2 -  trimestre\\\\Videomanifesto\\\\videomanifesto.js\" \"c:\\\\GW\\\\Projetos\\\\Portfólio_Academy_v2\\\\Atividades\\\\Linguagens\\\\3 - trimestre\\\\Narrativa-Secos-Molhados\\\\secos-molhados.js\")",
+      "Bash(Copy-Item \"c:\\\\GW\\\\Projetos\\\\Portfólio_Academy_v2\\\\Atividades\\\\Linguagens\\\\2 -  trimestre\\\\Videomanifesto\\\\videomanifesto.css\" \"c:\\\\GW\\\\Projetos\\\\Portfólio_Academy_v2\\\\Atividades\\\\Linguagens\\\\3 - trimestre\\\\Redacao-Imagine\\\\redacao.css\")",
+      "Bash(Copy-Item \"c:\\\\GW\\\\Projetos\\\\Portfólio_Academy_v2\\\\Atividades\\\\Linguagens\\\\2 -  trimestre\\\\Videomanifesto\\\\videomanifesto.js\" \"c:\\\\GW\\\\Projetos\\\\Portfólio_Academy_v2\\\\Atividades\\\\Linguagens\\\\3 - trimestre\\\\Redacao-Imagine\\\\redacao.js\")",
+      "Bash(Write-Host \"OK\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:8080/Atividades/Linguagens/3%20-%20trimestre/Narrativa-Secos-Molhados/secos-molhados.html\")",
+      "Bash(curl -sL -o /dev/null -w \"%{http_code}\" \"http://localhost:8080/Atividades/Linguagens/3%20-%20trimestre/Narrativa-Secos-Molhados/secos-molhados.html\")",
+      "Bash(curl -sL -o /dev/null -w \" %{http_code}\" \"http://localhost:8080/Atividades/Linguagens/3%20-%20trimestre/Redacao-Imagine/redacao.html\")",
+      "Read(//c/Users/SuperFast/Pictures/Screenshots/**)",
+      "Read(//c/Users/SuperFast/Pictures/**)",
+      "Bash(ls -lt \"/mnt/c/Users/SuperFast/Pictures/Screenshots/\" | head -15)",
+      "Read(//mnt/c/Users/SuperFast/Pictures/**)",
+      "PowerShell(cmd /c dir \"C:\\\\Users\\\\SuperFast\\\\Pictures\\\\Screenshots\" /O-D /B)",
+      "PowerShell(head -5)",
+      "PowerShell(cmd /c dir \"C:\\\\Users\\\\SuperFast\\\\Pictures\\\\Screenshots\" /O-D /B 2>nul | Select-Object -First 5)"
+    ]
+  }
+}
