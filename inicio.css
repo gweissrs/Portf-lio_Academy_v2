@@ -1033,6 +1033,7 @@ ul,ol { list-style: none; }
   overflow: hidden;
   will-change: transform;
   transform-style: preserve-3d;
+  contain: layout;
   transition:
     border-color var(--t-base),
     box-shadow   var(--t-base);

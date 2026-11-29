@@ -12,6 +12,9 @@ const debounce = (fn, ms = 100) => {
 const lerp = (a, b, n) => (1 - n) * a + n * b;
 const isTouch = () => window.matchMedia('(hover: none)').matches;
 
+// Verificado uma vez — evita múltiplas chamadas ao matchMedia
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ═══════════════════════════════════════════════════════════════
    SCROLL PROGRESS
 ═══════════════════════════════════════════════════════════════ */
@@ -35,35 +38,56 @@ const ScrollProgress = (() => {
 
 /* ═══════════════════════════════════════════════════════════════
    CUSTOM CURSOR
+   Correções: pausa RAF com visibilitychange + guard de movimento
 ═══════════════════════════════════════════════════════════════ */
 const Cursor = (() => {
   const cursor = $('#cursor');
   let mx = -100, my = -100;
   let rx = -100, ry = -100;
+  let rafId;
+  let dirty = false;
 
-  function tick() {
-    rx = lerp(rx, mx, 0.12);
-    ry = lerp(ry, my, 0.12);
-    if (cursor) cursor.style.transform = `translate(${rx}px,${ry}px)`;
-    requestAnimationFrame(tick);
+  function onMove(e) {
+    mx = e.clientX; my = e.clientY;
+    dirty = true;
   }
 
+  function tick() {
+    if (dirty || Math.abs(rx - mx) > 0.3 || Math.abs(ry - my) > 0.3) {
+      rx = lerp(rx, mx, 0.12);
+      ry = lerp(ry, my, 0.12);
+      if (cursor) cursor.style.transform = `translate(${rx}px,${ry}px)`;
+      dirty = false;
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function pause()  { cancelAnimationFrame(rafId); }
+  function resume() { rafId = requestAnimationFrame(tick); }
+
   function init() {
-    if (!cursor || isTouch()) return;
+    if (!cursor || isTouch() || prefersReducedMotion) return;
 
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-    }, { passive: true });
-
+    document.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('mousedown', () => cursor.classList.add('is-clicking'));
     document.addEventListener('mouseup',   () => cursor.classList.remove('is-clicking'));
 
-    $$('a, button, [role="button"], .act-card, .act-hab-card, .act-comp-card').forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('is-hovering'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('is-hovering'));
+    // Event delegation em vez de listener por elemento
+    document.addEventListener('mouseover', e => {
+      if (e.target.closest('a,button,[role="button"],.act-card,.act-hab-card,.act-comp-card'))
+        cursor.classList.add('is-hovering');
+    });
+    document.addEventListener('mouseout', e => {
+      if (e.target.closest('a,button,[role="button"],.act-card,.act-hab-card,.act-comp-card'))
+        cursor.classList.remove('is-hovering');
     });
 
-    tick();
+    // Pausa o loop quando a aba fica em background
+    document.addEventListener('visibilitychange', () => {
+      document.hidden ? pause() : resume();
+    });
+
+    resume();
   }
   return { init };
 })();
@@ -88,11 +112,17 @@ const Navbar = (() => {
 
 /* ═══════════════════════════════════════════════════════════════
    SCROLL REVEAL — IntersectionObserver
+   Correção: respeita prefers-reduced-motion
 ═══════════════════════════════════════════════════════════════ */
 const Reveal = (() => {
   function init() {
     const els = $$('.reveal');
     if (!els.length) return;
+
+    if (prefersReducedMotion) {
+      els.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
 
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -110,19 +140,38 @@ const Reveal = (() => {
 
 /* ═══════════════════════════════════════════════════════════════
    CARD HOVER — spotlight que segue o cursor
+   Correções: cache getBoundingClientRect em mouseenter + RAF throttle
 ═══════════════════════════════════════════════════════════════ */
 const CardSpotlight = (() => {
   function init() {
     if (isTouch()) return;
 
     $$('.act-card, .act-hab-card, .act-comp-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width)  * 100;
-        const y = ((e.clientY - rect.top)  / rect.height) * 100;
-        card.style.setProperty('--spotlight-x', `${x}%`);
-        card.style.setProperty('--spotlight-y', `${y}%`);
+      let rect;
+      let rafPending = false;
+
+      // Calcula rect uma vez ao entrar — evita reflow em cada mousemove
+      card.addEventListener('mouseenter', () => {
+        rect = card.getBoundingClientRect();
       });
+
+      card.addEventListener('mousemove', e => {
+        if (!rect || rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          const x = ((e.clientX - rect.left) / rect.width)  * 100;
+          const y = ((e.clientY - rect.top)  / rect.height) * 100;
+          card.style.setProperty('--spotlight-x', `${x}%`);
+          card.style.setProperty('--spotlight-y', `${y}%`);
+          rafPending = false;
+        });
+      });
+
+      card.addEventListener('mouseleave', () => { rect = null; });
+
+      window.addEventListener('resize', debounce(() => {
+        if (rect) rect = card.getBoundingClientRect();
+      }, 200), { passive: true });
     });
   }
   return { init };
@@ -130,6 +179,7 @@ const CardSpotlight = (() => {
 
 /* ═══════════════════════════════════════════════════════════════
    CARD TILT — leve inclinação 3D nos cards de habilidade
+   Correção: cache getBoundingClientRect em mouseenter
 ═══════════════════════════════════════════════════════════════ */
 const CardTilt = (() => {
   const MAX_ROT = 6;
@@ -137,7 +187,8 @@ const CardTilt = (() => {
   const EASE_OUT = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
 
   function apply(card, e) {
-    const rect = card.getBoundingClientRect();
+    const rect = card._tiltRect;
+    if (!rect) return;
     const nx = (e.clientX - rect.left)  / rect.width  * 2 - 1;
     const ny = (e.clientY - rect.top)   / rect.height * 2 - 1;
     card.style.transform =
@@ -145,16 +196,19 @@ const CardTilt = (() => {
   }
 
   function enter(card) {
+    // Cache do rect aqui — uma vez por hover, não a cada mousemove
+    card._tiltRect = card.getBoundingClientRect();
     card.style.transition = `transform 80ms ${EASE_IN}, border-color var(--t-base), box-shadow var(--t-base)`;
   }
 
   function leave(card) {
+    card._tiltRect = null;
     card.style.transition = `transform 600ms ${EASE_OUT}, border-color var(--t-base), box-shadow var(--t-base)`;
     card.style.transform = '';
   }
 
   function init() {
-    if (isTouch()) return;
+    if (isTouch() || prefersReducedMotion) return;
     $$('.act-hab-card').forEach(card => {
       card.addEventListener('mouseenter', ()  => enter(card));
       card.addEventListener('mousemove',  e   => apply(card, e));
@@ -166,6 +220,7 @@ const CardTilt = (() => {
 
 /* ═══════════════════════════════════════════════════════════════
    MAGNETIC BUTTONS — leve pull magnético
+   Correção: cache getBoundingClientRect em mouseenter
 ═══════════════════════════════════════════════════════════════ */
 const MagneticBtn = (() => {
   const STRENGTH = 0.3;
@@ -174,13 +229,21 @@ const MagneticBtn = (() => {
     if (isTouch()) return;
 
     $$('.js-magnetic').forEach(btn => {
+      let rect;
+
+      btn.addEventListener('mouseenter', () => {
+        rect = btn.getBoundingClientRect();
+      });
+
       btn.addEventListener('mousemove', e => {
-        const rect = btn.getBoundingClientRect();
+        if (!rect) return;
         const dx = e.clientX - (rect.left + rect.width  / 2);
         const dy = e.clientY - (rect.top  + rect.height / 2);
         btn.style.transform = `translate(${dx * STRENGTH}px, ${dy * STRENGTH}px)`;
       });
+
       btn.addEventListener('mouseleave', () => {
+        rect = null;
         btn.style.transform  = '';
         btn.style.transition = 'transform 500ms cubic-bezier(0.34,1.56,0.64,1)';
         setTimeout(() => { btn.style.transition = ''; }, 500);
@@ -247,7 +310,7 @@ const SmoothScroll = (() => {
           getComputedStyle(document.documentElement).getPropertyValue('--navbar-h'), 10
         ) || 62;
         const top = target.getBoundingClientRect().top + window.scrollY - navH;
-        window.scrollTo({ top, behavior: 'smooth' });
+        window.scrollTo({ top, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
       });
     });
   }
@@ -256,11 +319,20 @@ const SmoothScroll = (() => {
 
 /* ═══════════════════════════════════════════════════════════════
    STAGGER REVEAL — cards da grade de habilidades entram em cascata
+   Correção: respeita prefers-reduced-motion + limita cascata máxima
 ═══════════════════════════════════════════════════════════════ */
 const StaggerReveal = (() => {
   function init() {
     const grids = $$('.act-hab-grid, .act-bento, .act-tags-wrap');
     if (!grids.length) return;
+
+    // Com motion reduzido, mostra tudo imediatamente
+    if (prefersReducedMotion) {
+      grids.forEach(grid => {
+        $$('.reveal', grid).forEach(child => child.classList.add('is-visible'));
+      });
+      return;
+    }
 
     grids.forEach(grid => {
       const children = $$('.reveal', grid);
@@ -268,9 +340,10 @@ const StaggerReveal = (() => {
         entries.forEach(e => {
           if (e.isIntersecting) {
             children.forEach((child, i) => {
+              // Limita o delay máximo a 300ms para evitar cascata longa
               setTimeout(() => {
                 child.classList.add('is-visible');
-              }, i * 60);
+              }, Math.min(i * 60, 300));
             });
             io.unobserve(e.target);
           }

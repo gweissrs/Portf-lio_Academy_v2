@@ -1,119 +1,309 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Nova Capital — Mandacaru · Portfólio</title>
-<link rel="stylesheet" href="aurora.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mandacaru — Nova Capital · Ciências Humanas · 3º Trimestre · Guilherme Weiss." />
+  <meta name="theme-color" content="#05050a" />
+  <meta property="og:title" content="Mandacaru — Nova Capital · Guilherme Weiss" />
+  <meta property="og:description" content="Proposta de nova capital para o Brasil — planta urbana com bairros, praça dos Três Poderes, hospital, centro cultural e rio." />
+  <title>Mandacaru — Nova Capital · Guilherme Weiss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="aurora.css" />
 </head>
 <body>
 
-<!-- CURSOR -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-follower" id="cursor-follower"></div>
-
-<!-- NAVBAR -->
-<nav class="navbar" id="navbar">
-  <div class="navbar__inner">
-    <a class="navbar__logo" href="../../../../index.html#hum-t3">← Portfólio</a>
-    <span class="navbar__title">Nova Capital — Mandacaru</span>
-    <span class="navbar__tag">Urbanismo</span>
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__ring"></div>
+    <div class="cursor__dot"></div>
   </div>
-</nav>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-<!-- HERO -->
-<header class="hero">
-  <div class="hero__bg-grid" aria-hidden="true"></div>
-  <div class="hero__content reveal">
-    <div class="hero__meta-row">
-      <span class="hero__meta-chip">
-        <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-        3º Trimestre
-      </span>
-      <span class="hero__meta-chip">Ciências Humanas</span>
-      <span class="hero__meta-chip">Urbanismo</span>
-    </div>
-    <h1 class="hero__title">Nova Capital — <em>Mandacaru</em></h1>
-    <p class="hero__subtitle">Proposta de nova capital para o Brasil — planta urbana com bairros, praça dos Três Poderes, hospital, centro cultural e rio; esboços dos edifícios dos três poderes e justificativa do projeto.</p>
-  </div>
-
-  <!-- IMAGEM DA ATIVIDADE -->
-  <div class="hero__visual reveal">
-    <img src="mandacaru-mapa.png" alt="Planta urbana da cidade de Mandacaru com bairros, Praça dos Três Poderes, hospital, centro cultural e Rio São Francisco" class="hero__img" style="width:100%;border-radius:16px;object-fit:cover;max-height:420px;" />
-  </div>
-</header>
-
-<!-- BENTO GRID -->
-<section class="bento" aria-label="Destaques da atividade">
-  <div class="bento__grid">
-
-    <article class="bento__card bento__card--wide reveal">
-      <div class="card-spotlight"></div>
-      <h2 class="bento__card-title">Descrição e Objetivo</h2>
-      <p class="bento__card-text">Proposta de planejamento de uma nova capital para o Brasil, relacionando a construção de Brasília com o urbanismo e as decisões que influenciam a vida em uma cidade. O projeto inclui nome e localização da cidade, planta urbana detalhada, esboços do Palácio Presidencial, Congresso Nacional e Supremo Tribunal Federal, além de justificativa e relação com a realidade brasileira.</p>
-    </article>
-
-    <article class="bento__card reveal">
-      <div class="card-spotlight"></div>
-      <h2 class="bento__card-title">Planta Urbana</h2>
-      <p class="bento__card-text">Mandacaru conta com bairros planejados, praça dos Três Poderes ao centro, hospital, centro cultural e um rio integrando a paisagem — estrutura inspirada no urbanismo moderno de Brasília.</p>
-    </article>
-
-    <article class="bento__card reveal">
-      <div class="card-spotlight"></div>
-      <h2 class="bento__card-title">Esboços Arquitetônicos</h2>
-      <p class="bento__card-text">Esboços dos três edifícios simbólicos do poder: Palácio Presidencial, Congresso Nacional e Supremo Tribunal Federal — cada um com linguagem visual que representa a função do poder que abriga.</p>
-    </article>
-
-    <article class="bento__card reveal">
-      <div class="card-spotlight"></div>
-      <h2 class="bento__card-title">Relação com Brasília</h2>
-      <p class="bento__card-text">O projeto dialoga com as decisões históricas que levaram à construção de Brasília nos anos 1960, refletindo sobre planejamento urbano, poder simbólico e as necessidades da população brasileira.</p>
-    </article>
-
-    <article class="bento__card bento__card--wide reveal">
-      <div class="card-spotlight"></div>
-      <h2 class="bento__card-title">Justificativa do Projeto</h2>
-      <p class="bento__card-text">A escolha da localização e do conceito urbano de Mandacaru é fundamentada em critérios geográficos, populacionais e políticos — conectando o aprendizado histórico à análise crítica do espaço e da gestão pública no Brasil contemporâneo.</p>
-    </article>
-
-  </div>
-</section>
-
-<!-- COMPETÊNCIAS -->
-<section class="competencias" aria-label="Competências e habilidades">
-  <div class="competencias__inner">
-    <h2 class="competencias__title reveal">Competências e Habilidades</h2>
-    <p class="competencias__subtitle reveal">Habilidades e códigos não informados na orientação desta atividade.</p>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta" aria-label="Links da atividade">
-  <div class="cta__inner reveal">
-    <h2 class="cta__title">Acesse a Atividade</h2>
-    <p class="cta__subtitle">Leia o projeto completo ou consulte a orientação no Classroom.</p>
-    <div class="cta__buttons">
-      <a class="cta__btn cta__btn--primary magnetic-btn" href="https://docs.google.com/document/d/1i5Bt6TiblWnz1obdSxCl6OFka6v8lfBFPR31e6pK4H8/edit?pli=1&tab=t.0" target="_blank" rel="noopener">
-        <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Ler Projeto Completo
+  <header class="navbar" id="navbar" role="banner">
+    <nav class="navbar__inner container" aria-label="Navegação da atividade">
+      <a href="../../../../index.html#hum-t3" class="act-back" aria-label="Voltar ao portfólio">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        Voltar ao portfólio
       </a>
-      <a class="cta__btn cta__btn--secondary magnetic-btn" href="#" title="Substituir pelo link do Classroom">
-        <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        Ver no Classroom
+      <a href="../../../../index.html" class="navbar__logo" aria-label="Guilherme Weiss — portfólio">
+        <span class="navbar__logo-mark" aria-hidden="true">GW</span>
+        <span class="navbar__logo-text">Guilherme Weiss</span>
       </a>
+      <div class="act-breadcrumb" aria-label="Local atual">
+        <span class="act-breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="act-breadcrumb__label">Ciências Humanas · 3º Trimestre</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="act-hero" id="top" aria-labelledby="act-title">
+      <div class="act-hero__bg-grid" aria-hidden="true"></div>
+      <div class="act-hero__bg-aurora" aria-hidden="true"></div>
+      <div class="act-hero__bg-charge" aria-hidden="true">
+        <div class="charge-particle" style="--d:0s;   --x:14%;  --y:32%"></div>
+        <div class="charge-particle" style="--d:.9s;  --x:78%;  --y:22%"></div>
+        <div class="charge-particle" style="--d:1.5s; --x:50%;  --y:70%"></div>
+        <div class="charge-particle" style="--d:2.2s; --x:28%;  --y:60%"></div>
+        <div class="charge-particle" style="--d:0.5s; --x:65%;  --y:45%"></div>
+        <div class="charge-particle" style="--d:1.8s; --x:42%;  --y:16%"></div>
+      </div>
+      <div class="container">
+        <div class="act-hero__inner">
+          <div class="act-hero__badge reveal">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            Ciências Humanas · Projeto urbano
+          </div>
+          <h1 class="act-hero__title reveal reveal--delay-1" id="act-title">
+            Nova Capital — <span class="act-hero__title-accent">Mandacaru</span>
+          </h1>
+          <p class="act-hero__sub reveal reveal--delay-2">
+            Proposta de planejamento de uma nova capital para o Brasil, relacionando a construção de Brasília com o urbanismo contemporâneo — planta urbana, esboços arquitetônicos e justificativa do projeto.
+          </p>
+          <div class="act-hero__meta reveal reveal--delay-3" role="list">
+            <div class="act-hero__meta-item" role="listitem">
+              <span class="act-hero__meta-key">Disciplina</span>
+              <span class="act-hero__meta-val">Ciências Humanas · 3º Trimestre</span>
+            </div>
+            <div class="act-hero__meta-divider" aria-hidden="true"></div>
+            <div class="act-hero__meta-item" role="listitem">
+              <span class="act-hero__meta-key">Tipo</span>
+              <span class="act-hero__meta-val">Projeto urbano · Documento</span>
+            </div>
+            <div class="act-hero__meta-divider" aria-hidden="true"></div>
+            <div class="act-hero__meta-item" role="listitem">
+              <span class="act-hero__meta-key">Período</span>
+              <span class="act-hero__meta-val">SESI SENAI · 2026</span>
+            </div>
+          </div>
+          <div class="act-hero__actions reveal reveal--delay-3">
+            <a href="#descricao" class="btn btn--primary js-magnetic">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              </svg>
+              Ver projeto
+            </a>
+            <a href="#trabalho" class="btn btn--ghost">
+              Ler documento
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__scroll-cue" aria-hidden="true">
+        <div class="hero__scroll-track"><div class="hero__scroll-thumb"></div></div>
+      </div>
+    </section>
+
+    <!-- DESCRIÇÃO -->
+    <section class="act-section" id="descricao" aria-labelledby="descricao-heading">
+      <div class="container">
+        <div class="act-section__header reveal">
+          <div class="section-label">Sobre a atividade</div>
+          <h2 class="section-heading" id="descricao-heading">Mandacaru — Nova Capital</h2>
+          <p class="section-subheading">Cidade planejada desde o zero: onde fica, como é organizada, quais são seus edifícios simbólicos e o que justifica sua criação.</p>
+        </div>
+
+        <div class="act-bento" role="region" aria-label="Conteúdo principal da atividade">
+
+          <!-- Card: descrição -->
+          <article class="act-card act-card--desc reveal" aria-labelledby="card-desc-title">
+            <div class="act-card__top-bar" aria-hidden="true"></div>
+            <div class="act-card__icon-wrap" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <div class="section-label act-card__overline">Descrição</div>
+            <h3 class="act-card__title" id="card-desc-title">Mandacaru — Planejamento urbano</h3>
+            <div class="act-card__body">
+              <p>Proposta de planejamento de uma nova capital para o Brasil, relacionando a construção de Brasília com o urbanismo e as decisões que influenciam a vida em uma cidade. O projeto inclui nome e localização da cidade, planta urbana detalhada e esboços dos três poderes.</p>
+              <p>Mandacaru conta com bairros planejados, praça dos Três Poderes ao centro, hospital, centro cultural e um rio integrando a paisagem — estrutura inspirada no urbanismo moderno de Brasília, adaptada à realidade brasileira do século XXI.</p>
+              <p><strong style="color:var(--text-primary);font-weight:600;">Esboços arquitetônicos:</strong> Palácio Presidencial, Congresso Nacional e Supremo Tribunal Federal — cada edifício com linguagem visual que representa a função do poder que abriga.</p>
+            </div>
+            <div class="act-card__concepts" aria-label="Conceitos trabalhados">
+              <span class="act-concept-pill"><span class="act-concept-pill__dot" aria-hidden="true"></span>Urbanismo</span>
+              <span class="act-concept-pill"><span class="act-concept-pill__dot" aria-hidden="true"></span>Planejamento urbano</span>
+              <span class="act-concept-pill"><span class="act-concept-pill__dot" aria-hidden="true"></span>Três Poderes</span>
+              <span class="act-concept-pill"><span class="act-concept-pill__dot" aria-hidden="true"></span>Brasília</span>
+              <span class="act-concept-pill"><span class="act-concept-pill__dot" aria-hidden="true"></span>Arquitetura simbólica</span>
+            </div>
+          </article>
+
+          <!-- Card: imagem -->
+          <figure class="act-card act-card--image reveal reveal--delay-1" aria-label="Planta urbana de Mandacaru">
+            <div class="act-card__top-bar" aria-hidden="true"></div>
+            <div class="act-img-wrap">
+              <img src="mandacaru-mapa.png" alt="Planta urbana da cidade de Mandacaru com bairros, Praça dos Três Poderes, hospital, centro cultural e rio" class="act-img" loading="lazy" style="border-radius:8px;object-fit:contain;background:#0d0d1a;" />
+            </div>
+            <figcaption class="act-card__caption">Planta urbana de Mandacaru — Ciências Humanas · 3º Trimestre · Guilherme Weiss · SESI SENAI Florianópolis.</figcaption>
+          </figure>
+
+          <!-- Card: etapas do projeto -->
+          <article class="act-card act-card--method reveal reveal--delay-1" aria-labelledby="card-method-title">
+            <div class="act-card__top-bar" aria-hidden="true"></div>
+            <div class="act-card__icon-wrap act-card__icon-wrap--teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+              </svg>
+            </div>
+            <div class="section-label act-card__overline">Etapas do projeto</div>
+            <h3 class="act-card__title" id="card-method-title">Como Mandacaru foi criada</h3>
+            <ol class="act-method-list" aria-label="Etapas do projeto">
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">01</span>
+                <div>
+                  <strong>Escolha do nome e localização</strong>
+                  <p>Mandacaru — nome inspirado no cacto símbolo do sertão nordestino — localizada no centro geográfico do Brasil.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">02</span>
+                <div>
+                  <strong>Planta urbana detalhada</strong>
+                  <p>Divisão em bairros, praça dos Três Poderes ao centro, áreas verdes, rio, hospital e centro cultural.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">03</span>
+                <div>
+                  <strong>Esboços arquitetônicos</strong>
+                  <p>Desenho do Palácio Presidencial, Congresso Nacional e STF — cada um com identidade visual própria.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">04</span>
+                <div>
+                  <strong>Justificativa do projeto</strong>
+                  <p>Critérios geográficos, populacionais e políticos que fundamentam a escolha da localização e do conceito urbano.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CARACTERÍSTICAS -->
+    <section class="act-section act-section--alt" id="habilidades" aria-labelledby="hab-heading">
+      <div class="container">
+        <div class="act-section__header reveal">
+          <div class="section-label">Urbanismo</div>
+          <h2 class="section-heading" id="hab-heading">O que tem em Mandacaru</h2>
+          <p class="section-subheading">Elementos urbanos que compõem a nova capital brasileira proposta no projeto.</p>
+        </div>
+        <div class="act-tags-wrap reveal reveal--delay-1" aria-label="Elementos urbanos de Mandacaru">
+          <span class="tag">Praça dos Três Poderes</span>
+          <span class="tag">Bairros planejados</span>
+          <span class="tag">Hospital</span>
+          <span class="tag">Centro cultural</span>
+          <span class="tag">Rio integrado</span>
+          <span class="tag">Áreas verdes</span>
+          <span class="tag">Palácio Presidencial</span>
+          <span class="tag">Congresso Nacional</span>
+          <span class="tag">Supremo Tribunal Federal</span>
+        </div>
+        <div class="act-reflection-card reveal reveal--delay-2" role="note" aria-label="Relação com Brasília">
+          <p><strong>Conexão com Brasília:</strong> O projeto dialoga com as decisões históricas que levaram à construção de Brasília nos anos 1960, refletindo sobre planejamento urbano, poder simbólico e as necessidades da população brasileira — conectando o aprendizado histórico à análise crítica do espaço e da gestão pública no Brasil contemporâneo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETÊNCIAS -->
+    <section class="act-section" id="competencias" aria-labelledby="comp-heading">
+      <div class="container">
+        <div class="act-section__header reveal">
+          <div class="section-label">Avaliação</div>
+          <h2 class="section-heading" id="comp-heading">Competências e Habilidades</h2>
+          <p class="section-subheading">Habilidades e códigos BNCC não informados na orientação desta atividade.</p>
+        </div>
+        <div class="act-competencias">
+          <article class="act-comp-card reveal" aria-labelledby="comp-eval-title">
+            <div class="act-comp-card__header">
+              <div class="act-comp-card__badge" aria-label="Avaliação">Urbanismo</div>
+              <h3 class="act-comp-card__title" id="comp-eval-title">Critérios avaliados</h3>
+            </div>
+            <p class="act-comp-card__desc">Planta urbana detalhada · Esboços dos três edifícios simbólicos · Justificativa do projeto · Relação com a construção de Brasília.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="act-cta-section" id="trabalho" aria-labelledby="cta-heading">
+      <div class="act-cta-section__glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="act-cta reveal">
+          <div class="act-cta__icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </div>
+          <div class="act-cta__content">
+            <h2 class="act-cta__title" id="cta-heading">Mandacaru — Projeto Completo</h2>
+            <p class="act-cta__desc">Leia o documento completo do projeto de nova capital: planta urbana, esboços arquitetônicos e justificativa do conceito urbano de Mandacaru.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;flex-shrink:0;">
+            <a href="https://docs.google.com/document/d/1i5Bt6TiblWnz1obdSxCl6OFka6v8lfBFPR31e6pK4H8/edit?pli=1&tab=t.0" target="_blank" rel="noopener" class="btn btn--primary btn--lg js-magnetic">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Ler Projeto Completo
+            </a>
+            <a href="#" class="btn btn--ghost">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Ver no Classroom
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="act-nav-between" aria-label="Navegar entre atividades">
+      <div class="container">
+        <div class="act-nav-between__inner">
+          <a href="../../../../index.html#hum-t3" class="act-nav-between__home reveal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            Voltar ao portfólio
+          </a>
+          <span class="act-nav-between__label reveal reveal--delay-1">Ciências Humanas · 3º Trimestre</span>
+          <a href="#top" class="act-nav-between__top reveal reveal--delay-2">
+            Topo da página
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__gradient" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="navbar__logo-mark" aria-hidden="true">GW</span>
+          <p class="footer__tagline">Tecnologia com propósito.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Links do rodapé">
+          <a href="../../../../index.html#hero" class="footer__link">Início</a>
+          <a href="../../../../index.html#resume" class="footer__link">Currículo</a>
+          <a href="https://github.com/gweissrs" class="footer__link" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/guilherme-weiss-a996a1350" class="footer__link" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2026 Guilherme Weiss · Todos os direitos reservados.</p>
+        <p class="footer__made">Feito com atenção aos detalhes.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- FOOTER -->
-<footer class="footer" role="contentinfo">
-  <div class="footer__inner">
-    <span class="footer__copy">© 2025 · Guilherme Weiss</span>
-    <a class="footer__back" href="../../../../index.html#hum-t3">← Voltar ao portfólio</a>
-  </div>
-</footer>
-
-<script src="aurora.js"></script>
+  <script src="aurora.js"></script>
 </body>
 </html>

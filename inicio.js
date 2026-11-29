@@ -13,8 +13,10 @@ const debounce = (fn, ms = 100) => {
 };
 
 const lerp = (a, b, n) => (1 - n) * a + n * b;
-
 const isTouch = () => window.matchMedia('(hover: none)').matches;
+
+// Verificado uma vez — evita múltiplas chamadas ao matchMedia
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ═══════════════════════════════════════════════════════════════
    SCROLL PROGRESS
@@ -40,47 +42,59 @@ const ScrollProgress = (() => {
 
 /* ═══════════════════════════════════════════════════════════════
    CUSTOM CURSOR
+   Correções: pausa RAF com visibilitychange + guard de movimento
 ═══════════════════════════════════════════════════════════════ */
 const Cursor = (() => {
   const cursor = $('#cursor');
   let mx = -100, my = -100;
   let rx = -100, ry = -100;
-  let raf;
+  let rafId;
+  let dirty = false; // só repinta quando o cursor se moveu
 
   function onMove(e) {
     mx = e.clientX;
     my = e.clientY;
+    dirty = true;
   }
 
   function tick() {
-    rx = lerp(rx, mx, 0.12);
-    ry = lerp(ry, my, 0.12);
-    if (cursor) cursor.style.transform = `translate(${rx}px,${ry}px)`;
-    raf = requestAnimationFrame(tick);
+    // Só recalcula LERP quando há movimento ou ainda está convergindo
+    if (dirty || Math.abs(rx - mx) > 0.3 || Math.abs(ry - my) > 0.3) {
+      rx = lerp(rx, mx, 0.12);
+      ry = lerp(ry, my, 0.12);
+      if (cursor) cursor.style.transform = `translate(${rx}px,${ry}px)`;
+      dirty = false;
+    }
+    rafId = requestAnimationFrame(tick);
   }
 
-  function setHover(on) {
-    cursor?.classList.toggle('is-hovering', on);
-  }
+  function pause()  { cancelAnimationFrame(rafId); }
+  function resume() { rafId = requestAnimationFrame(tick); }
 
-  function setClick(on) {
-    cursor?.classList.toggle('is-clicking', on);
-  }
+  function setHover(on) { cursor?.classList.toggle('is-hovering', on); }
+  function setClick(on) { cursor?.classList.toggle('is-clicking', on); }
 
   function init() {
-    if (!cursor || isTouch()) return;
+    if (!cursor || isTouch() || prefersReducedMotion) return;
 
     document.addEventListener('mousemove', onMove, { passive: true });
-
     document.addEventListener('mousedown', () => setClick(true));
     document.addEventListener('mouseup',   () => setClick(false));
 
-    $$('a,button,[role="button"],.bento__card').forEach(el => {
-      el.addEventListener('mouseenter', () => setHover(true));
-      el.addEventListener('mouseleave', () => setHover(false));
+    // Event delegation em vez de listener por elemento
+    document.addEventListener('mouseover', e => {
+      if (e.target.closest('a,button,[role="button"],.bento__card')) setHover(true);
+    });
+    document.addEventListener('mouseout', e => {
+      if (e.target.closest('a,button,[role="button"],.bento__card')) setHover(false);
     });
 
-    tick();
+    // Pausa o loop quando a aba fica em background
+    document.addEventListener('visibilitychange', () => {
+      document.hidden ? pause() : resume();
+    });
+
+    resume();
   }
 
   return { init };
@@ -252,7 +266,6 @@ const Accordion = (() => {
       const panel = document.getElementById(trigger.getAttribute('aria-controls'));
       if (!panel) return;
 
-      // Ensure all start closed
       panel.setAttribute('hidden', '');
       trigger.setAttribute('aria-expanded', 'false');
 
@@ -277,11 +290,18 @@ const Accordion = (() => {
 
 /* ═══════════════════════════════════════════════════════════════
    SCROLL REVEAL — IntersectionObserver
+   Correção: respeita prefers-reduced-motion
 ═══════════════════════════════════════════════════════════════ */
 const Reveal = (() => {
   function init() {
     const els = $$('.reveal');
     if (!els.length) return;
+
+    // Com motion reduzido, mostra tudo imediatamente sem animação
+    if (prefersReducedMotion) {
+      els.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
 
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -306,6 +326,11 @@ const SkillBars = (() => {
     const fills = $$('.skill-item__fill');
     if (!fills.length) return;
 
+    if (prefersReducedMotion) {
+      fills.forEach(f => { f.style.animationPlayState = 'running'; });
+      return;
+    }
+
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) {
@@ -323,9 +348,12 @@ const SkillBars = (() => {
 
 /* ═══════════════════════════════════════════════════════════════
    STAT COUNTER — animate numbers on first view
+   Correção: respeita prefers-reduced-motion
 ═══════════════════════════════════════════════════════════════ */
 const StatCounter = (() => {
   function countUp(el, target, duration = 800) {
+    if (prefersReducedMotion) { el.textContent = target; return; }
+
     const start = performance.now();
     const tick = (now) => {
       const progress = Math.min((now - start) / duration, 1);
@@ -358,22 +386,41 @@ const StatCounter = (() => {
 
 /* ═══════════════════════════════════════════════════════════════
    BENTO SPOTLIGHT — mouse-tracked radial gradient
+   Correções: cache getBoundingClientRect em mouseenter + RAF throttle
 ═══════════════════════════════════════════════════════════════ */
 const BentoSpotlight = (() => {
   function init() {
     if (isTouch()) return;
 
     $$('.bento__card').forEach(card => {
+      let rect;
+      let rafPending = false;
+
+      // Calcula rect uma vez ao entrar — evita reflow em cada mousemove
+      card.addEventListener('mouseenter', () => {
+        rect = card.getBoundingClientRect();
+      });
+
       card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        if (!rect || rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          rafPending = false;
+        });
       });
 
       card.addEventListener('mouseleave', () => {
+        rect = null;
         card.style.setProperty('--mouse-x', '-9999px');
         card.style.setProperty('--mouse-y', '-9999px');
       });
+
+      // Recalcula rect se a janela for redimensionada
+      window.addEventListener('resize', debounce(() => {
+        if (rect) rect = card.getBoundingClientRect();
+      }, 200), { passive: true });
     });
   }
 
@@ -382,6 +429,7 @@ const BentoSpotlight = (() => {
 
 /* ═══════════════════════════════════════════════════════════════
    MAGNETIC BUTTONS — subtle pull effect
+   Correção: cache getBoundingClientRect em mouseenter
 ═══════════════════════════════════════════════════════════════ */
 const MagneticBtn = (() => {
   const STRENGTH = 0.3;
@@ -390,16 +438,23 @@ const MagneticBtn = (() => {
     if (isTouch()) return;
 
     $$('.js-magnetic').forEach(btn => {
+      let rect;
+
+      btn.addEventListener('mouseenter', () => {
+        rect = btn.getBoundingClientRect();
+      });
+
       btn.addEventListener('mousemove', e => {
-        const rect = btn.getBoundingClientRect();
-        const dx   = e.clientX - (rect.left + rect.width  / 2);
-        const dy   = e.clientY - (rect.top  + rect.height / 2);
+        if (!rect) return;
+        const dx = e.clientX - (rect.left + rect.width  / 2);
+        const dy = e.clientY - (rect.top  + rect.height / 2);
         btn.style.transform = `translate(${dx * STRENGTH}px, ${dy * STRENGTH}px)`;
       });
 
       btn.addEventListener('mouseleave', () => {
-        btn.style.transform   = '';
-        btn.style.transition  = `transform 500ms cubic-bezier(0.34,1.56,0.64,1)`;
+        rect = null;
+        btn.style.transform  = '';
+        btn.style.transition = `transform 500ms cubic-bezier(0.34,1.56,0.64,1)`;
         setTimeout(() => { btn.style.transition = ''; }, 500);
       });
     });
@@ -410,29 +465,24 @@ const MagneticBtn = (() => {
 
 /* ═══════════════════════════════════════════════════════════════
    CARD TILT — 3D tilt effect on bento cards
+   Correção: cache getBoundingClientRect em mouseenter
 ═══════════════════════════════════════════════════════════════ */
 const CardTilt = (() => {
-  const MAX_ROT  = 9;   // max degrees of rotation
-  const SCALE    = 1.025; // subtle scale on hover
+  const MAX_ROT  = 9;
+  const SCALE    = 1.025;
   const EASE_IN  = 'cubic-bezier(0.16, 1, 0.3, 1)';
   const EASE_OUT = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
 
   function apply(card, e) {
-    const rect = card.getBoundingClientRect();
+    const rect = card._tiltRect;
+    if (!rect) return;
 
-    // Normalized position: -1 (left/top) to +1 (right/bottom)
     const nx = (e.clientX - rect.left)  / rect.width  * 2 - 1;
     const ny = (e.clientY - rect.top)   / rect.height * 2 - 1;
 
-    // rotateX tilts on vertical axis (positive = top comes toward viewer)
-    // rotateY tilts on horizontal axis (positive = right comes toward viewer)
-    const rotX = -ny * MAX_ROT;
-    const rotY =  nx * MAX_ROT;
-
     card.style.transform =
-      `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${SCALE})`;
+      `perspective(1000px) rotateX(${-ny * MAX_ROT}deg) rotateY(${nx * MAX_ROT}deg) scale(${SCALE})`;
 
-    // Update sheen position (percentage within card)
     const pctX = ((e.clientX - rect.left) / rect.width)  * 100;
     const pctY = ((e.clientY - rect.top)  / rect.height) * 100;
     card.style.setProperty('--tilt-x', `${pctX}%`);
@@ -441,13 +491,14 @@ const CardTilt = (() => {
 
   function enter(card) {
     card.classList.add('is-tilting');
-    // Snap transition to fast for responsive feel on entry
+    // Cache do rect aqui — uma vez por hover, não a cada mousemove
+    card._tiltRect = card.getBoundingClientRect();
     card.style.transition = `transform 80ms ${EASE_IN}, border-color var(--t-base), box-shadow var(--t-base)`;
   }
 
   function leave(card) {
     card.classList.remove('is-tilting');
-    // Spring-back animation on exit
+    card._tiltRect = null;
     card.style.transition = `transform 600ms ${EASE_OUT}, border-color var(--t-base), box-shadow var(--t-base)`;
     card.style.transform  = '';
     card.style.setProperty('--tilt-x', '50%');
@@ -455,7 +506,7 @@ const CardTilt = (() => {
   }
 
   function init() {
-    if (isTouch()) return;
+    if (isTouch() || prefersReducedMotion) return;
 
     $$('.bento__card').forEach(card => {
       card.addEventListener('mouseenter', ()  => enter(card));
@@ -483,7 +534,7 @@ const SmoothScroll = (() => {
           getComputedStyle(document.documentElement).getPropertyValue('--navbar-h'), 10
         ) || 62;
         const top = target.getBoundingClientRect().top + window.scrollY - navH;
-        window.scrollTo({ top, behavior: 'smooth' });
+        window.scrollTo({ top, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
       });
     });
   }
@@ -492,7 +543,7 @@ const SmoothScroll = (() => {
 })();
 
 /* ═══════════════════════════════════════════════════════════════
-   WIP MODAL — Portfolio Profissional em desenvolvimento
+   WIP MODAL
 ═══════════════════════════════════════════════════════════════ */
 const WipModal = (() => {
   const modal    = $('#wipModal');
@@ -519,14 +570,9 @@ const WipModal = (() => {
   function init() {
     if (!modal || !trigger) return;
 
-    trigger.addEventListener('click', e => {
-      e.preventDefault();
-      open();
-    });
-
+    trigger.addEventListener('click', e => { e.preventDefault(); open(); });
     closeBtn?.addEventListener('click', close);
     backdrop?.addEventListener('click', close);
-
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
     });
@@ -563,32 +609,29 @@ const SplineHero = (() => {
 const ScrollAnimations = (() => {
   function init() {
     if (typeof gsap === 'undefined') return;
+    if (prefersReducedMotion) return;
+
     gsap.registerPlugin(ScrollTrigger);
 
-    // Navbar: entrance on page load
     gsap.from('#navbar', {
       y: -50, opacity: 0, duration: 0.8, ease: 'power2.out', clearProps: 'all',
     });
 
-    // Skill tags: stagger from below (delay lets parent reveal finish)
     gsap.from('.skill-tag', {
       scrollTrigger: { trigger: '.skill-tags', start: 'top 88%', once: true },
       y: 20, opacity: 0, duration: 0.4, stagger: 0.07, ease: 'power2.out', delay: 0.3,
     });
 
-    // Experience card: slide from left
     gsap.from('.experience-card', {
       scrollTrigger: { trigger: '.resume__block--experience', start: 'top 85%', once: true },
       x: -40, opacity: 0, duration: 0.7, ease: 'power2.out', delay: 0.3,
     });
 
-    // Bento cards: scale + fade with stagger
     gsap.from('.bento__card', {
       scrollTrigger: { trigger: '.bento__grid', start: 'top 85%', once: true },
       scale: 0.95, opacity: 0, duration: 0.6, stagger: 0.12, ease: 'power2.out', delay: 0.2,
     });
 
-    // Footer: simple fade
     gsap.from('.footer', {
       scrollTrigger: { trigger: '.footer', start: 'top 92%', once: true },
       opacity: 0, duration: 0.8, ease: 'power1.out',
@@ -615,7 +658,6 @@ function init() {
   CardTilt.init();
   MagneticBtn.init();
   SmoothScroll.init();
-  // WipModal.init(); — portfólio profissional já está no ar
   SplineHero.init();
   ScrollAnimations.init();
 }
@@ -626,6 +668,7 @@ document.readyState === 'loading'
 
 /* ═══════════════════════════════════════════════════════════════
    HERO PARTICLES — canvas interativo com repulsão de cursor
+   Correção: pausa o loop quando a aba fica em background
 ═══════════════════════════════════════════════════════════════ */
 (function () {
   const canvas = document.getElementById('heroParticles');
@@ -638,49 +681,47 @@ document.readyState === 'loading'
     canvas.height = wrap.offsetHeight;
   }
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', debounce(resize, 150), { passive: true });
 
-  // --- Mouse tracking ---
   const mouse = { x: -9999, y: -9999 };
   const REPEL_RADIUS = 100;
   const REPEL_FORCE  = 5;
 
+  // Cache do rect do canvas — recalculado apenas no resize
+  let canvasRect = canvas.getBoundingClientRect();
+  window.addEventListener('resize', debounce(() => {
+    canvasRect = canvas.getBoundingClientRect();
+  }, 200), { passive: true });
+
   canvas.parentElement.addEventListener('mousemove', e => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
-  });
+    mouse.x = e.clientX - canvasRect.left;
+    mouse.y = e.clientY - canvasRect.top;
+  }, { passive: true });
   canvas.parentElement.addEventListener('mouseleave', () => {
     mouse.x = -9999;
     mouse.y = -9999;
   });
 
-  // --- Particles ---
-  const VIOLET  = [139, 92, 246];
-  const TEAL    = [34, 211, 238];
-  const COUNT   = 90;
+  const VIOLET = [139, 92, 246];
+  const TEAL   = [34, 211, 238];
+  const COUNT  = 90;
 
   function rand(min, max) { return Math.random() * (max - min) + min; }
 
   function makeParticle() {
     const color = Math.random() > 0.5 ? VIOLET : TEAL;
     return {
-      x:    rand(0, canvas.width),
-      y:    rand(0, canvas.height),
-      ox:   0,
-      oy:   0,
-      vx:   rand(-0.3, 0.3),
-      vy:   rand(-0.4, 0.1),
-      r:    rand(1, 3.2),
-      alpha: rand(0.3, 0.9),
-      da:   rand(-0.006, 0.006),
+      x: rand(0, canvas.width),  y: rand(0, canvas.height),
+      ox: 0, oy: 0,
+      vx: rand(-0.3, 0.3),       vy: rand(-0.4, 0.1),
+      r:  rand(1, 3.2),
+      alpha: rand(0.3, 0.9),     da: rand(-0.006, 0.006),
       color,
     };
   }
 
-  let particles = Array.from({ length: COUNT }, makeParticle);
+  const particles = Array.from({ length: COUNT }, makeParticle);
 
-  // --- Connection lines ---
   const CONNECT_DIST = 90;
 
   function drawLine(a, b, dist) {
@@ -693,10 +734,8 @@ document.readyState === 'loading'
     ctx.stroke();
   }
 
-  // --- Floating orbs ---
   const ORBS = Array.from({ length: 4 }, (_, i) => ({
-    cx: rand(0.2, 0.8),
-    cy: rand(0.2, 0.8),
+    cx: rand(0.2, 0.8), cy: rand(0.2, 0.8),
     r:  rand(40, 80),
     speed: rand(0.0008, 0.0016),
     phase: rand(0, Math.PI * 2),
@@ -704,12 +743,12 @@ document.readyState === 'loading'
   }));
 
   let t = 0;
+  let rafId;
 
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     t += 1;
 
-    // Draw orbs
     ORBS.forEach(o => {
       const cx = (o.cx + 0.12 * Math.sin(t * o.speed + o.phase)) * canvas.width;
       const cy = (o.cy + 0.12 * Math.cos(t * o.speed * 0.7 + o.phase)) * canvas.height;
@@ -722,7 +761,6 @@ document.readyState === 'loading'
       ctx.fill();
     });
 
-    // Update + draw particles
     particles.forEach((p, i) => {
       const dx = p.x - mouse.x;
       const dy = p.y - mouse.y;
@@ -734,16 +772,14 @@ document.readyState === 'loading'
         p.oy += (dy / dist) * force * REPEL_FORCE;
       }
 
-      p.ox *= 0.88;
-      p.oy *= 0.88;
-
+      p.ox *= 0.88; p.oy *= 0.88;
       p.x += p.vx + p.ox;
       p.y += p.vy + p.oy;
 
       p.alpha += p.da;
       if (p.alpha <= 0.1 || p.alpha >= 1) p.da *= -1;
       if (p.x < 0) p.x = canvas.width;
-      if (p.x > canvas.width) p.x = 0;
+      if (p.x > canvas.width)  p.x = 0;
       if (p.y < 0) p.y = canvas.height;
       if (p.y > canvas.height) p.y = 0;
 
@@ -760,8 +796,20 @@ document.readyState === 'loading'
       ctx.fill();
     });
 
-    requestAnimationFrame(draw);
+    rafId = requestAnimationFrame(draw);
   }
 
-  draw();
+  // Pausa o canvas quando a aba está em background
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelAnimationFrame(rafId);
+    } else {
+      rafId = requestAnimationFrame(draw);
+    }
+  });
+
+  // Não inicia o canvas se o usuário prefere movimento reduzido
+  if (!prefersReducedMotion) {
+    rafId = requestAnimationFrame(draw);
+  }
 })();

@@ -248,6 +248,7 @@ ul,ol{list-style:none;}
   border-radius:var(--r-xl);
   padding:var(--sp-8);
   overflow:hidden;
+  contain:layout;
   transition:border-color var(--t-base) var(--ease-out),
              box-shadow    var(--t-base) var(--ease-out),
              transform     var(--t-base) var(--ease-out);
@@ -358,7 +359,7 @@ ul,ol{list-style:none;}
 /* Grid de habilidades */
 .act-hab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);}
 
-.act-hab-card{background:var(--bg-card);border:1px solid var(--border-default);border-radius:var(--r-xl);padding:var(--sp-6);transition:border-color var(--t-base) var(--ease-out),box-shadow var(--t-base) var(--ease-out),transform var(--t-base) var(--ease-out);}
+.act-hab-card{background:var(--bg-card);border:1px solid var(--border-default);border-radius:var(--r-xl);padding:var(--sp-6);contain:layout;will-change:transform;transition:border-color var(--t-base) var(--ease-out),box-shadow var(--t-base) var(--ease-out),transform var(--t-base) var(--ease-out);}
 .act-hab-card:hover{border-color:var(--border-medium);box-shadow:var(--shadow-card-hover);transform:translateY(-2px);}
 
 /* Card de habilidade em destaque */

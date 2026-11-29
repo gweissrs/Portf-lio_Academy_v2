@@ -1,163 +1,347 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Brasil dos Anos 1950 · Portfólio</title>
-<link rel="stylesheet" href="brasil1950.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Brasil dos Anos 1950 · Ciências Humanas · 3º Trimestre · Guilherme Weiss." />
+  <meta name="theme-color" content="#05050a" />
+  <meta property="og:title" content="Brasil dos Anos 1950 · Guilherme Weiss" />
+  <meta property="og:description" content="Pesquisa sobre as transformações políticas, econômicas, sociais e culturais do Brasil na década de 1950." />
+  <title>Brasil dos Anos 1950 · Guilherme Weiss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="brasil1950.css" />
 </head>
 <body>
 
-<!-- CURSOR -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-follower" id="cursor-follower"></div>
-
-<!-- NAVBAR -->
-<nav class="navbar" id="navbar">
-  <div class="navbar__inner">
-    <a class="navbar__logo" href="../../../../index.html#hum-t3">← Portfólio</a>
-    <span class="navbar__title">Brasil dos Anos 1950</span>
-    <span class="navbar__tag">História</span>
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__ring"></div>
+    <div class="cursor__dot"></div>
   </div>
-</nav>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-<!-- HERO -->
-<header class="hero">
-  <div class="hero__bg-grid" aria-hidden="true"></div>
-  <div class="hero__content reveal">
-    <div class="hero__meta-row">
-      <span class="hero__meta-chip">
-        <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-        3º Trimestre
-      </span>
-      <span class="hero__meta-chip">Ciências Humanas</span>
-      <span class="hero__meta-chip">História</span>
-    </div>
-    <h1 class="hero__title">Brasil dos Anos <em>1950</em></h1>
-    <p class="hero__subtitle">Pesquisa e apresentação sobre as transformações políticas, econômicas, sociais e culturais do Brasil na década de 1950 — linha do tempo dos presidentes e galeria fotográfica.</p>
-  </div>
-
-  <!-- SVG PLACEHOLDER -->
-  <div class="hero__visual reveal" aria-hidden="true">
-    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="hero__svg">
-      <defs>
-        <linearGradient id="bg50" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#2d1b69" stop-opacity="0.6"/>
-          <stop offset="100%" stop-color="#1a0a3d" stop-opacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <!-- Fundo -->
-      <rect width="400" height="300" fill="url(#bg50)" rx="16"/>
-
-      <!-- Mapa estilizado do Brasil -->
-      <path d="M 160 60 Q 190 50 220 60 Q 250 70 260 100 Q 270 130 255 160 Q 240 185 220 200 Q 200 215 180 210 Q 155 205 140 185 Q 120 165 125 135 Q 130 105 145 80 Z" fill="none" stroke="#7c3aed" stroke-width="2" opacity="0.7"/>
-      <!-- Rótulo Brasil -->
-      <text x="192" y="140" text-anchor="middle" fill="#a78bfa" font-size="13" font-family="monospace" font-weight="bold">BRASIL</text>
-
-      <!-- Linha do tempo horizontal -->
-      <line x1="40" y1="250" x2="360" y2="250" stroke="#7c3aed" stroke-width="1.5" opacity="0.5"/>
-      <!-- Marcos temporais -->
-      <circle cx="100" cy="250" r="5" fill="#7c3aed"/>
-      <text x="100" y="268" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="monospace">1950</text>
-      <circle cx="175" cy="250" r="5" fill="#7c3aed"/>
-      <text x="175" y="268" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="monospace">1954</text>
-      <circle cx="250" cy="250" r="5" fill="#7c3aed"/>
-      <text x="250" y="268" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="monospace">1956</text>
-      <circle cx="325" cy="250" r="5" fill="#7c3aed"/>
-      <text x="325" y="268" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="monospace">1960</text>
-
-      <!-- Ícone câmera (galeria fotográfica) -->
-      <rect x="308" y="38" width="60" height="46" rx="6" fill="none" stroke="#a78bfa" stroke-width="2"/>
-      <circle cx="338" cy="61" r="12" fill="none" stroke="#c4b5fd" stroke-width="1.5"/>
-      <circle cx="338" cy="61" r="5" fill="#7c3aed"/>
-      <rect x="320" y="42" width="12" height="6" rx="2" fill="#a78bfa" opacity="0.7"/>
-
-      <!-- Rótulo -->
-      <text x="338" y="100" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="monospace">GALERIA</text>
-
-      <!-- Presidente icon (estrela) -->
-      <text x="192" y="58" text-anchor="middle" fill="#a78bfa" font-size="22">★</text>
-
-      <!-- Aspas culturais -->
-      <text x="45" y="80" fill="#6d28d9" font-size="40" font-family="serif" opacity="0.4">"</text>
-      <text x="58" y="94" fill="#c4b5fd" font-size="10" font-family="monospace">Política</text>
-      <text x="58" y="108" fill="#c4b5fd" font-size="10" font-family="monospace">Economia</text>
-      <text x="58" y="122" fill="#c4b5fd" font-size="10" font-family="monospace">Cultura</text>
-    </svg>
-  </div>
-</header>
-
-<!-- BENTO GRID -->
-<section class="bento" aria-label="Destaques da atividade">
-  <div class="bento__grid">
-
-    <article class="bento__card bento__card--wide reveal">
-      <div class="card-spotlight"></div>
-      <h2 class="bento__card-title">Descrição e Objetivo</h2>
-      <p class="bento__card-text">Pesquisa sobre as transformações do Brasil nos anos 1950: aspectos econômicos, políticos, sociais e culturais do período. Inclui linha do tempo dos presidentes com breves biografias, galeria fotográfica com pelo menos dez fotos e fontes de pesquisa devidamente citadas.</p>
-    </article>
-
-    <article class="bento__card reveal">
-      <div class="card-spotlight"></div>
-      <h2 class="bento__card-title">Contexto Político</h2>
-      <p class="bento__card-text">Período marcado por governos como Getúlio Vargas (1951–1954), Café Filho, Carlos Luz, Nereu Ramos e Juscelino Kubitschek — cada presidência com suas particularidades históricas e legados.</p>
-    </article>
-
-    <article class="bento__card reveal">
-      <div class="card-spotlight"></div>
-      <h2 class="bento__card-title">Transformações Culturais</h2>
-      <p class="bento__card-text">A bossa nova, o futebol com a Copa de 1958, o crescimento das cidades e a industrialização moldaram a identidade brasileira nessa década de contrastes e efervescência cultural.</p>
-    </article>
-
-    <article class="bento__card reveal">
-      <div class="card-spotlight"></div>
-      <h2 class="bento__card-title">Galeria Fotográfica</h2>
-      <p class="bento__card-text">Acervo de pelo menos dez fotografias históricas ilustrando os acontecimentos mais marcantes da década — do campo político ao cotidiano da população brasileira.</p>
-    </article>
-
-    <article class="bento__card bento__card--wide reveal">
-      <div class="card-spotlight"></div>
-      <h2 class="bento__card-title">Fontes de Pesquisa</h2>
-      <p class="bento__card-text">Trabalho fundamentado em fontes históricas confiáveis, incluindo acervos digitais, bibliografias especializadas e materiais de referência indicados pelo professor — garantindo rigor acadêmico na construção da narrativa.</p>
-    </article>
-
-  </div>
-</section>
-
-<!-- COMPETÊNCIAS -->
-<section class="competencias" aria-label="Competências e habilidades">
-  <div class="competencias__inner">
-    <h2 class="competencias__title reveal">Competências e Habilidades</h2>
-    <p class="competencias__subtitle reveal">Competências e habilidades não informadas na orientação desta atividade.</p>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta" aria-label="Links da atividade">
-  <div class="cta__inner reveal">
-    <h2 class="cta__title">Acesse a Atividade</h2>
-    <p class="cta__subtitle">Veja a apresentação completa ou consulte a orientação no Classroom.</p>
-    <div class="cta__buttons">
-      <a class="cta__btn cta__btn--primary magnetic-btn" href="#" title="Substituir pelo link real da apresentação">
-        <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        Abrir Apresentação
+  <header class="navbar" id="navbar" role="banner">
+    <nav class="navbar__inner container" aria-label="Navegação da atividade">
+      <a href="../../../../index.html#hum-t3" class="act-back" aria-label="Voltar ao portfólio">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        Voltar ao portfólio
       </a>
-      <a class="cta__btn cta__btn--secondary magnetic-btn" href="#" title="Substituir pelo link do Classroom">
-        <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        Ver no Classroom
+      <a href="../../../../index.html" class="navbar__logo" aria-label="Guilherme Weiss — portfólio">
+        <span class="navbar__logo-mark" aria-hidden="true">GW</span>
+        <span class="navbar__logo-text">Guilherme Weiss</span>
       </a>
+      <div class="act-breadcrumb" aria-label="Local atual">
+        <span class="act-breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="act-breadcrumb__label">Ciências Humanas · 3º Trimestre</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="act-hero" id="top" aria-labelledby="act-title">
+      <div class="act-hero__bg-grid" aria-hidden="true"></div>
+      <div class="act-hero__bg-aurora" aria-hidden="true"></div>
+      <div class="act-hero__bg-charge" aria-hidden="true">
+        <div class="charge-particle" style="--d:0s;   --x:14%;  --y:32%"></div>
+        <div class="charge-particle" style="--d:.9s;  --x:78%;  --y:22%"></div>
+        <div class="charge-particle" style="--d:1.5s; --x:50%;  --y:70%"></div>
+        <div class="charge-particle" style="--d:2.2s; --x:28%;  --y:60%"></div>
+        <div class="charge-particle" style="--d:0.5s; --x:65%;  --y:45%"></div>
+        <div class="charge-particle" style="--d:1.8s; --x:42%;  --y:16%"></div>
+      </div>
+      <div class="container">
+        <div class="act-hero__inner">
+          <div class="act-hero__badge reveal">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+            </svg>
+            Ciências Humanas · Pesquisa histórica
+          </div>
+          <h1 class="act-hero__title reveal reveal--delay-1" id="act-title">
+            Brasil dos Anos <span class="act-hero__title-accent">1950</span>
+          </h1>
+          <p class="act-hero__sub reveal reveal--delay-2">
+            Pesquisa e apresentação sobre as transformações políticas, econômicas, sociais e culturais do Brasil na década de 1950 — linha do tempo dos presidentes e galeria fotográfica.
+          </p>
+          <div class="act-hero__meta reveal reveal--delay-3" role="list">
+            <div class="act-hero__meta-item" role="listitem">
+              <span class="act-hero__meta-key">Disciplina</span>
+              <span class="act-hero__meta-val">História · 3º Trimestre</span>
+            </div>
+            <div class="act-hero__meta-divider" aria-hidden="true"></div>
+            <div class="act-hero__meta-item" role="listitem">
+              <span class="act-hero__meta-key">Tipo</span>
+              <span class="act-hero__meta-val">Pesquisa e apresentação</span>
+            </div>
+            <div class="act-hero__meta-divider" aria-hidden="true"></div>
+            <div class="act-hero__meta-item" role="listitem">
+              <span class="act-hero__meta-key">Período</span>
+              <span class="act-hero__meta-val">SESI SENAI · 2026</span>
+            </div>
+          </div>
+          <div class="act-hero__actions reveal reveal--delay-3">
+            <a href="#descricao" class="btn btn--primary js-magnetic">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+              </svg>
+              Ver atividade
+            </a>
+            <a href="#trabalho" class="btn btn--ghost">
+              Acessar conteúdo
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__scroll-cue" aria-hidden="true">
+        <div class="hero__scroll-track"><div class="hero__scroll-thumb"></div></div>
+      </div>
+    </section>
+
+    <!-- DESCRIÇÃO -->
+    <section class="act-section" id="descricao" aria-labelledby="descricao-heading">
+      <div class="container">
+        <div class="act-section__header reveal">
+          <div class="section-label">Sobre a atividade</div>
+          <h2 class="section-heading" id="descricao-heading">Brasil dos Anos 1950</h2>
+          <p class="section-subheading">Uma década de contrastes: desenvolvimento industrial, populismo político, efervescência cultural e as raízes do Brasil moderno.</p>
+        </div>
+
+        <div class="act-bento" role="region" aria-label="Conteúdo principal da atividade">
+
+          <!-- Card: descrição -->
+          <article class="act-card act-card--desc reveal" aria-labelledby="card-desc-title">
+            <div class="act-card__top-bar" aria-hidden="true"></div>
+            <div class="act-card__icon-wrap" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+              </svg>
+            </div>
+            <div class="section-label act-card__overline">Descrição</div>
+            <h3 class="act-card__title" id="card-desc-title">Pesquisa histórica — Brasil na década de 1950</h3>
+            <div class="act-card__body">
+              <p>Pesquisa abrangente sobre as transformações do Brasil nos anos 1950: aspectos econômicos, políticos, sociais e culturais do período. Inclui linha do tempo dos presidentes com breves biografias e galeria fotográfica com pelo menos dez fotos históricas com fontes citadas.</p>
+              <p>O período foi marcado pela alternância de presidentes em meio a crises: Getúlio Vargas (1951–1954), Café Filho, Carlos Luz, Nereu Ramos e, por fim, Juscelino Kubitschek com seu projeto de modernização "50 anos em 5".</p>
+              <p><strong style="color:var(--text-primary);font-weight:600;">Destaque cultural:</strong> A bossa nova, o futebol com a Copa de 1958, o crescimento das cidades e a industrialização moldaram a identidade brasileira nessa década de contrastes e efervescência.</p>
+            </div>
+            <div class="act-card__concepts" aria-label="Conceitos trabalhados">
+              <span class="act-concept-pill"><span class="act-concept-pill__dot" aria-hidden="true"></span>Política nacional</span>
+              <span class="act-concept-pill"><span class="act-concept-pill__dot" aria-hidden="true"></span>Economia</span>
+              <span class="act-concept-pill"><span class="act-concept-pill__dot" aria-hidden="true"></span>Cultura brasileira</span>
+              <span class="act-concept-pill"><span class="act-concept-pill__dot" aria-hidden="true"></span>Galeria fotográfica</span>
+              <span class="act-concept-pill"><span class="act-concept-pill__dot" aria-hidden="true"></span>Linha do tempo</span>
+            </div>
+          </article>
+
+          <!-- Card: imagem (SVG ilustrativo) -->
+          <figure class="act-card act-card--image reveal reveal--delay-1" aria-label="Ilustração do Brasil dos anos 1950">
+            <div class="act-card__top-bar" aria-hidden="true"></div>
+            <div class="act-img-wrap act-img-wrap--placeholder">
+              <div class="act-img-placeholder">
+                <div class="act-img-placeholder__diagram">
+                  <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="bg50" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#2d1b69" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#1a0a3d" stop-opacity="0.9"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="400" height="300" fill="url(#bg50)" rx="16"/>
+                    <path d="M 160 60 Q 190 50 220 60 Q 250 70 260 100 Q 270 130 255 160 Q 240 185 220 200 Q 200 215 180 210 Q 155 205 140 185 Q 120 165 125 135 Q 130 105 145 80 Z" fill="none" stroke="#7c3aed" stroke-width="2" opacity="0.7"/>
+                    <text x="192" y="140" text-anchor="middle" fill="#a78bfa" font-size="13" font-family="monospace" font-weight="bold">BRASIL</text>
+                    <line x1="40" y1="250" x2="360" y2="250" stroke="#7c3aed" stroke-width="1.5" opacity="0.5"/>
+                    <circle cx="100" cy="250" r="5" fill="#7c3aed"/>
+                    <text x="100" y="268" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="monospace">1950</text>
+                    <circle cx="175" cy="250" r="5" fill="#7c3aed"/>
+                    <text x="175" y="268" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="monospace">1954</text>
+                    <circle cx="250" cy="250" r="5" fill="#7c3aed"/>
+                    <text x="250" y="268" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="monospace">1956</text>
+                    <circle cx="325" cy="250" r="5" fill="#7c3aed"/>
+                    <text x="325" y="268" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="monospace">1960</text>
+                    <text x="192" y="58" text-anchor="middle" fill="#a78bfa" font-size="22">★</text>
+                    <text x="45" y="80" fill="#6d28d9" font-size="40" font-family="serif" opacity="0.4">"</text>
+                    <text x="58" y="94" fill="#c4b5fd" font-size="10" font-family="monospace">Política</text>
+                    <text x="58" y="108" fill="#c4b5fd" font-size="10" font-family="monospace">Economia</text>
+                    <text x="58" y="122" fill="#c4b5fd" font-size="10" font-family="monospace">Cultura</text>
+                    <rect x="308" y="38" width="60" height="46" rx="6" fill="none" stroke="#a78bfa" stroke-width="2"/>
+                    <circle cx="338" cy="61" r="12" fill="none" stroke="#c4b5fd" stroke-width="1.5"/>
+                    <circle cx="338" cy="61" r="5" fill="#7c3aed"/>
+                    <text x="338" y="100" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="monospace">GALERIA</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <figcaption class="act-card__caption">Mapa político e linha do tempo dos presidentes do Brasil nos anos 1950 — galeria fotográfica histórica.</figcaption>
+          </figure>
+
+          <!-- Card: estrutura da pesquisa -->
+          <article class="act-card act-card--method reveal reveal--delay-1" aria-labelledby="card-method-title">
+            <div class="act-card__top-bar" aria-hidden="true"></div>
+            <div class="act-card__icon-wrap act-card__icon-wrap--teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <div class="section-label act-card__overline">Estrutura da pesquisa</div>
+            <h3 class="act-card__title" id="card-method-title">Organização do conteúdo</h3>
+            <ol class="act-method-list" aria-label="Estrutura da pesquisa">
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">01</span>
+                <div>
+                  <strong>Contexto histórico da década</strong>
+                  <p>Panorama político, econômico e social do Brasil entre 1950 e 1960.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">02</span>
+                <div>
+                  <strong>Linha do tempo dos presidentes</strong>
+                  <p>Breve biografia e legado de cada presidente do período: Vargas, Café Filho, Carlos Luz, Nereu Ramos e JK.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">03</span>
+                <div>
+                  <strong>Transformações culturais</strong>
+                  <p>Bossa nova, futebol (Copa 1958), industrialização e crescimento urbano.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">04</span>
+                <div>
+                  <strong>Galeria fotográfica</strong>
+                  <p>Acervo com pelo menos dez fotografias históricas ilustrando os acontecimentos mais marcantes da época.</p>
+                </div>
+              </li>
+              <li class="act-method-item">
+                <span class="act-method-item__num" aria-hidden="true">05</span>
+                <div>
+                  <strong>Fontes e referências</strong>
+                  <p>Trabalho fundamentado em acervos digitais, bibliografias especializadas e materiais indicados pelo professor.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMAS E REFLEXÃO -->
+    <section class="act-section act-section--alt" id="habilidades" aria-labelledby="hab-heading">
+      <div class="container">
+        <div class="act-section__header reveal">
+          <div class="section-label">Temas abordados</div>
+          <h2 class="section-heading" id="hab-heading">Dimensões da pesquisa</h2>
+          <p class="section-subheading">Os principais eixos temáticos explorados na pesquisa sobre o Brasil dos anos 1950.</p>
+        </div>
+        <div class="act-tags-wrap reveal reveal--delay-1" aria-label="Temas da pesquisa">
+          <span class="tag">Getúlio Vargas</span>
+          <span class="tag">JK — 50 anos em 5</span>
+          <span class="tag">Industrialização</span>
+          <span class="tag">Bossa Nova</span>
+          <span class="tag">Copa do Mundo 1958</span>
+          <span class="tag">Populismo</span>
+          <span class="tag">Urbanização</span>
+          <span class="tag">Galeria fotográfica</span>
+        </div>
+        <div class="act-reflection-card reveal reveal--delay-2" role="note" aria-label="Reflexão sobre a atividade">
+          <p><strong>Reflexão:</strong> A década de 1950 foi um período de grandes contrastes no Brasil — de um lado, o crescimento econômico acelerado com a chegada de indústrias estrangeiras e a construção de Brasília; de outro, a instabilidade política com suicídio presidencial e governos provisórios. Compreender essa tensão é fundamental para entender o Brasil contemporâneo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETÊNCIAS -->
+    <section class="act-section" id="competencias" aria-labelledby="comp-heading">
+      <div class="container">
+        <div class="act-section__header reveal">
+          <div class="section-label">Avaliação</div>
+          <h2 class="section-heading" id="comp-heading">Competências e Habilidades</h2>
+          <p class="section-subheading">Competências e habilidades BNCC não informadas na orientação desta atividade.</p>
+        </div>
+        <div class="act-competencias">
+          <article class="act-comp-card reveal" aria-labelledby="comp-eval-title">
+            <div class="act-comp-card__header">
+              <div class="act-comp-card__badge" aria-label="Avaliação">História</div>
+              <h3 class="act-comp-card__title" id="comp-eval-title">Critérios avaliados</h3>
+            </div>
+            <p class="act-comp-card__desc">Pesquisa histórica · Galeria fotográfica com fontes · Linha do tempo dos presidentes · Rigor na citação de referências.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="act-cta-section" id="trabalho" aria-labelledby="cta-heading">
+      <div class="act-cta-section__glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="act-cta reveal">
+          <div class="act-cta__icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <div class="act-cta__content">
+            <h2 class="act-cta__title" id="cta-heading">Brasil dos Anos 1950 — Apresentação</h2>
+            <p class="act-cta__desc">Acesse a apresentação completa com linha do tempo, galeria fotográfica e análise das transformações do Brasil na década de 1950.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;flex-shrink:0;">
+            <a href="#" class="btn btn--primary btn--lg js-magnetic">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Abrir Apresentação
+            </a>
+            <a href="#" class="btn btn--ghost">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Ver no Classroom
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="act-nav-between" aria-label="Navegar entre atividades">
+      <div class="container">
+        <div class="act-nav-between__inner">
+          <a href="../../../../index.html#hum-t3" class="act-nav-between__home reveal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            Voltar ao portfólio
+          </a>
+          <span class="act-nav-between__label reveal reveal--delay-1">Ciências Humanas · 3º Trimestre</span>
+          <a href="#top" class="act-nav-between__top reveal reveal--delay-2">
+            Topo da página
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__gradient" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="navbar__logo-mark" aria-hidden="true">GW</span>
+          <p class="footer__tagline">Tecnologia com propósito.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Links do rodapé">
+          <a href="../../../../index.html#hero" class="footer__link">Início</a>
+          <a href="../../../../index.html#resume" class="footer__link">Currículo</a>
+          <a href="https://github.com/gweissrs" class="footer__link" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/guilherme-weiss-a996a1350" class="footer__link" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2026 Guilherme Weiss · Todos os direitos reservados.</p>
+        <p class="footer__made">Feito com atenção aos detalhes.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- FOOTER -->
-<footer class="footer" role="contentinfo">
-  <div class="footer__inner">
-    <span class="footer__copy">© 2025 · Guilherme Weiss</span>
-    <a class="footer__back" href="../../../../index.html#hum-t3">← Voltar ao portfólio</a>
-  </div>
-</footer>
-
-<script src="brasil1950.js"></script>
+  <script src="brasil1950.js"></script>
 </body>
 </html>
